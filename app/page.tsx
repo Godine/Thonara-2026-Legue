@@ -17,6 +17,7 @@ import SeasonCountdown from '@/components/SeasonCountdown'
 import EloRatingChart from '@/components/EloRatingChart'
 import { PLAYERS, PLAYER_STYLES, type PlayerUsername } from '@/lib/game-config'
 import { buildFirstShotMap, sortGamesByPlayOrder } from '@/lib/stats'
+import { CURRENT_SEASON, SEASONS, computeSeasonProgress } from '@/lib/season'
 
 const RANK_BADGES = ['🥇', '🥈', '🥉']
 
@@ -71,7 +72,7 @@ async function LiveBannerStream() {
 
 async function StandingsStream() {
   const db = createClient()
-  const standings = await fetchStandings(db)
+  const standings = await fetchStandings(db, CURRENT_SEASON)
   const sorted = [...standings].sort((a, b) => b.wins - a.wins)
   const narrative = generateNarrative(sorted as any)
   const leaderWins = sorted[0]?.wins ?? 0
@@ -102,12 +103,12 @@ async function StandingsStream() {
                   href={`/player/${player.username}`}
                   className="relative block bg-pool-surface rounded-2xl border p-4 transition-all active:scale-[0.99]"
                   style={{
-                    borderColor: isLeader ? `${style.color}55` : 'rgb(var(--pool-border))',
-                    boxShadow:   isLeader ? `0 0 24px ${style.color}12` : undefined,
+                    borderColor: isLeader && leaderWins > 0 ? `${style.color}55` : 'rgb(var(--pool-border))',
+                    boxShadow:   isLeader && leaderWins > 0 ? `0 0 24px ${style.color}12` : undefined,
                   }}
                 >
                   <div className="flex items-center gap-3">
-                    <span className="text-xl w-6 text-center select-none">{RANK_BADGES[i]}</span>
+                    <span className="text-xl w-6 text-center select-none">{player.wins > 0 ? RANK_BADGES[i] : '·'}</span>
                     <div style={{ filter: `drop-shadow(0 0 8px ${style.color}44)` }}>
                       <PlayerAvatar username={player.username as PlayerUsername} size={50} />
                     </div>
@@ -116,7 +117,7 @@ async function StandingsStream() {
                         <p className="font-heading text-lg tracking-wide leading-none" style={{ color: style.color }}>
                           {player.display_name.toUpperCase()}
                         </p>
-                        {isLeader && (
+                        {isLeader && leaderWins > 0 && (
                           <span
                             className="font-heading text-[9px] tracking-widest px-1.5 py-0.5 rounded-full border shrink-0"
                             style={{ color: style.color, background: `${style.color}12`, borderColor: `${style.color}33` }}
@@ -161,23 +162,51 @@ async function StandingsStream() {
 
 async function SeasonCountdownStream() {
   const db = createClient()
-  const [standings, games] = await Promise.all([fetchStandings(db), fetchCompletedGames(db)])
+  const prevSeason = CURRENT_SEASON - 1
+  const [standings, games, prevStandings, prevGames] = await Promise.all([
+    fetchStandings(db, CURRENT_SEASON),
+    fetchCompletedGames(db, CURRENT_SEASON),
+    SEASONS[prevSeason] ? fetchStandings(db, prevSeason) : Promise.resolve([]),
+    SEASONS[prevSeason] ? fetchCompletedGames(db, prevSeason) : Promise.resolve([]),
+  ])
   const sorted = [...standings].sort((a, b) => b.wins - a.wins)
   const leader = sorted[0]
   const champion = leader
     ? { username: leader.username as PlayerUsername, displayName: leader.display_name, wins: leader.wins }
     : null
 
+  const prevLeader = [...prevStandings].sort((a, b) => b.wins - a.wins)[0]
+  const prevChampion = prevLeader && computeSeasonProgress(prevGames.length, prevSeason).isComplete ? prevLeader : null
+  const prevStyle = prevChampion ? PLAYER_STYLES[prevChampion.username as PlayerUsername] : null
+
   return (
-    <section className="px-4 pb-5">
-      <SeasonCountdown played={games.length} champion={champion} />
+    <section className="px-4 pb-5 space-y-3">
+      <SeasonCountdown played={games.length} champion={champion} season={CURRENT_SEASON} />
+      {prevChampion && prevStyle && (
+        <Link
+          href="/history"
+          className="flex items-center gap-3 rounded-2xl border px-4 py-3 transition-all active:scale-[0.98]"
+          style={{ borderColor: `${prevStyle.color}40`, background: `linear-gradient(135deg, ${prevStyle.color}14 0%, transparent 70%)` }}
+        >
+          <span className="text-2xl leading-none">🏆</span>
+          <PlayerAvatar username={prevChampion.username as PlayerUsername} size={36} />
+          <div className="flex-1 min-w-0">
+            <p className="font-heading text-[10px] tracking-[0.3em] text-pool-gold leading-none">{prevSeason} CHAMPION</p>
+            <p className="font-heading text-lg tracking-wide leading-tight mt-1" style={{ color: prevStyle.color }}>
+              {prevChampion.display_name.toUpperCase()}
+              <span className="font-body text-xs text-pool-chalk-dim ml-2 normal-case tracking-normal">{prevChampion.wins} wins</span>
+            </p>
+          </div>
+          <span className="font-heading text-pool-chalk-dim shrink-0">→</span>
+        </Link>
+      )}
     </section>
   )
 }
 
 async function EloChartStream() {
   const db = createClient()
-  const [games, shots] = await Promise.all([fetchCompletedGames(db), fetchAllShots(db)])
+  const [games, shots] = await Promise.all([fetchCompletedGames(db, CURRENT_SEASON), fetchAllShots(db, CURRENT_SEASON)])
 
   const sorted = sortGamesByPlayOrder(games, buildFirstShotMap(shots))
 
@@ -229,8 +258,8 @@ async function EloChartStream() {
 async function NearBadgesStream() {
   const db = createClient()
   const [games, shots] = await Promise.all([
-    fetchCompletedGames(db),
-    fetchAllShots(db),
+    fetchCompletedGames(db, CURRENT_SEASON),
+    fetchAllShots(db, CURRENT_SEASON),
   ])
 
   const earnedMap  = computeAllAchievements(games as any, shots as any)
@@ -253,7 +282,7 @@ async function NearBadgesStream() {
       .sort((a, b) => b.pct - a.pct)
       .slice(0, 2)
 
-    return { username: username as PlayerUsername, style, candidates }
+    return { username: username as PlayerUsername, style, candidates, earnedCount: earned.size }
   })
 
   return (
@@ -266,7 +295,7 @@ async function NearBadgesStream() {
       </div>
 
       <div className="grid grid-cols-3 gap-2">
-        {playerData.map(({ username, style, candidates }) => (
+        {playerData.map(({ username, style, candidates, earnedCount }) => (
           <div key={username} className="flex flex-col gap-2">
 
             {/* Player label */}
@@ -281,7 +310,9 @@ async function NearBadgesStream() {
             {candidates.length === 0 ? (
               <div className="rounded-xl border border-pool-border p-3 flex flex-col items-center justify-center gap-1 min-h-[72px]">
                 <span className="text-base">🏅</span>
-                <p className="font-body text-[9px] text-pool-chalk-dim text-center leading-snug">All earned!</p>
+                <p className="font-body text-[9px] text-pool-chalk-dim text-center leading-snug">
+                  {earnedCount === 0 ? 'Play a game to start earning' : 'All earned!'}
+                </p>
               </div>
             ) : candidates.map(({ achievement, pct, current, target, label }) => (
               <FlipBadgeCard
@@ -411,7 +442,7 @@ export default function Dashboard() {
           style={{ backgroundImage: 'radial-gradient(circle, #c9a227 1.5px, transparent 1.5px)', backgroundSize: '36px 36px' }} />
 
         <p className="font-body text-xs tracking-[0.35em] uppercase text-pool-chalk-dim relative">
-          Season {new Date().getFullYear()}
+          Season {CURRENT_SEASON}
         </p>
         <h1 className="font-heading text-[4.5rem] leading-none tracking-widest text-pool-chalk relative mt-1">
           THONARA

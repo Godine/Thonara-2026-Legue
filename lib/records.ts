@@ -326,11 +326,11 @@ export function computeRecords(games: RawGame[], shots: RawShot[]): RecordSectio
 
   const sections: RecordSection[] = [
     {
-      id: 'career', title: 'Career',
+      id: 'career', title: 'Season',
       records: [
-        { id: 'most_wins',         icon: '🏆', title: 'Most Wins',            description: 'All-time career wins',                                  ...mostWins },
-        { id: 'most_pots',         icon: '🎱', title: 'Most Career Pots',     description: 'Total balls potted over all time',                      ...mostCareerPots },
-        { id: 'best_career_acc',   icon: '📊', title: 'Best Career Accuracy', description: 'Highest pot rate across career (min 30 shots)',         ...bestCareerAcc },
+        { id: 'most_wins',         icon: '🏆', title: 'Most Wins',            description: 'Most wins this season',                                  ...mostWins },
+        { id: 'most_pots',         icon: '🎱', title: 'Most Pots',            description: 'Total balls potted this season',                      ...mostCareerPots },
+        { id: 'best_career_acc',   icon: '📊', title: 'Best Accuracy',        description: 'Highest pot rate this season (min 30 shots)',         ...bestCareerAcc },
         { id: 'black_ball_magnet', icon: '⚫', title: 'Black Ball Magnet',    description: 'Most wins where the opponent potted the black',         ...mostBlackBallWins },
       ],
     },
@@ -348,8 +348,8 @@ export function computeRecords(games: RawGame[], shots: RawShot[]): RecordSectio
     {
       id: 'streaks', title: 'Streaks',
       records: [
-        { id: 'win_streak',  icon: '🔥', title: 'Longest Win Streak',    description: 'Most consecutive wins ever',    ...longestWinStreak },
-        { id: 'lose_streak', icon: '😭', title: 'Longest Losing Streak', description: 'Most consecutive losses ever', ...longestLoseStreak, shameful: true },
+        { id: 'win_streak',  icon: '🔥', title: 'Longest Win Streak',    description: 'Most consecutive wins this season',    ...longestWinStreak },
+        { id: 'lose_streak', icon: '😭', title: 'Longest Losing Streak', description: 'Most consecutive losses this season', ...longestLoseStreak, shameful: true },
         { id: 'break_king',  icon: '🔨', title: 'Break King',            description: 'Highest win rate when breaking (min 3 breaks)', ...breakKing },
       ],
     },
@@ -357,9 +357,9 @@ export function computeRecords(games: RawGame[], shots: RawShot[]): RecordSectio
       id: 'fun', title: 'Fun & Shame',
       records: [
         { id: 'most_lucky',         icon: '🍀', title: 'Luckiest Game',        description: 'Most flukes potted in a single game',             ...mostLucky },
-        { id: 'most_career_flukes', icon: '🎰', title: 'Career Flukes',        description: 'Total lucky shots potted across all time',         ...mostCareerFlukes },
+        { id: 'most_career_flukes', icon: '🎰', title: 'Season Flukes',        description: 'Total lucky shots potted this season',         ...mostCareerFlukes },
         { id: 'most_errors',        icon: '🤦', title: 'Most Errors in a Game', description: 'Most fouls or errors in a single game',          ...mostErrors, shameful: true },
-        { id: 'most_career_errors', icon: '🙈', title: 'Career Liability',     description: 'Total errors committed across all time',          ...mostCareerErrors, shameful: true },
+        { id: 'most_career_errors', icon: '🙈', title: 'Season Liability',     description: 'Total errors committed this season',          ...mostCareerErrors, shameful: true },
       ],
     },
   ]

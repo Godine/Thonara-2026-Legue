@@ -43,6 +43,14 @@ Player photos live in `public/photos/adib.jpg`, `ahmed.jpg`, `amine.jpg`.
 
 ---
 
+## Seasons — `lib/season.ts`
+- `sessions.season` (int) tags every session; 2026 = house rules (two-shot), 100 games; 2027 = Supreme rules (ball in hand, one visit), 99 games. `CURRENT_SEASON` decides what new sessions get and what pages show by default.
+- `fetchCompletedGames`, `fetchAllShots`, `fetchStandings`, `fetchAllSessions` take an optional season; ELO, records and badges are computed per season from those.
+- Pages read `?season=YYYY` via `parseSeasonParam` and render `<SeasonSwitcher>`. The game page picks its rules with `rulesForSeason(game.session.season)`.
+- Migration: `supabase/migrations/20261215_add_session_season.sql`.
+
+---
+
 ## Key components
 
 ### `components/PlayerAvatar.tsx`

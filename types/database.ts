@@ -12,6 +12,7 @@ export interface Player {
 export interface Session {
   id: string
   date: string
+  season: number
   created_at: string
   created_by: string
   is_complete: boolean
@@ -34,6 +35,7 @@ export interface Game {
   player1?: Player
   player2?: Player
   winner?: Player | null
+  session?: { season: number } | null
 }
 
 export interface Shot {

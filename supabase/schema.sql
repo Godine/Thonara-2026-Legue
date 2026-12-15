@@ -33,6 +33,7 @@ CREATE POLICY "players_update" ON public.players
 CREATE TABLE IF NOT EXISTS public.sessions (
   id           UUID        PRIMARY KEY DEFAULT gen_random_uuid(),
   date         DATE        NOT NULL DEFAULT CURRENT_DATE,
+  season       INTEGER     NOT NULL DEFAULT 2027,
   created_at   TIMESTAMPTZ DEFAULT NOW(),
   created_by   UUID        REFERENCES auth.users(id),
   is_complete  BOOLEAN     NOT NULL DEFAULT FALSE,

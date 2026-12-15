@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Session, Game, Player, Shot } from '@/types/database'
 import { GAME_SCHEDULE } from '@/lib/game-config'
+import { CURRENT_SEASON } from '@/lib/season'
 
 export interface GameFull extends Game {
   player1: Player
@@ -101,10 +102,12 @@ export async function fetchRecentSession(db: SupabaseClient) {
   return data
 }
 
-export async function fetchAllSessions(db: SupabaseClient, limit = 20): Promise<SessionFull[]> {
-  const { data } = await db
+export async function fetchAllSessions(db: SupabaseClient, limit = 20, season?: number): Promise<SessionFull[]> {
+  let query = db
     .from('sessions')
     .select(SESSION_WITH_GAMES)
+  if (season != null) query = query.eq('season', season)
+  const { data } = await query
     .order('date', { ascending: false })
     .order('created_at', { ascending: false })
     .limit(limit)
@@ -156,7 +159,7 @@ export async function createSession(
 
   const { data: session, error: sessionErr } = await db
     .from('sessions')
-    .insert({ date })
+    .insert({ date, season: CURRENT_SEASON })
     .select('id')
     .single()
   if (sessionErr || !session)

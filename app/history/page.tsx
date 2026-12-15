@@ -8,6 +8,7 @@ import PlayerAvatar from '@/components/PlayerAvatar'
 import { format } from 'date-fns'
 import { PLAYER_STYLES, PLAYERS, type PlayerUsername } from '@/lib/game-config'
 import { formatTime } from '@/lib/stats'
+import { CURRENT_SEASON } from '@/lib/season'
 import type { Player, Shot } from '@/types/database'
 import type { SessionFull } from '@/lib/queries/sessions'
 
@@ -71,11 +72,11 @@ export default async function HistoryPage() {
   // Group sessions by year
   const bySeason: Record<number, SessionFull[]> = {}
   for (const s of sessions) {
-    const year = new Date(s.date + 'T12:00:00').getFullYear()
+    const year = s.season ?? new Date(s.date + 'T12:00:00').getFullYear()
     ;(bySeason[year] ??= []).push(s)
   }
   const years = Object.keys(bySeason).map(Number).sort((a, b) => b - a)
-  const currentYear = new Date().getFullYear()
+  const currentYear = CURRENT_SEASON
 
   const RANK_BADGES = ['🥇', '🥈', '🥉']
 

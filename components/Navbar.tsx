@@ -11,6 +11,7 @@ import ThemeToggle from './ThemeToggle'
 import { createClient } from '@/lib/supabase/client'
 import { fetchCompletedGames, fetchAllShots } from '@/lib/queries'
 import { ACHIEVEMENTS, RARITY_STYLES, computeAchievementUnlocks, type AchievementUnlock } from '@/lib/achievements'
+import { CURRENT_SEASON } from '@/lib/season'
 
 const BADGES_SEEN_KEY = 'thonara_badges_seen'
 
@@ -71,7 +72,7 @@ export default function Navbar() {
     let cancelled = false
 
     const load = async () => {
-      const [games, shots] = await Promise.all([fetchCompletedGames(db), fetchAllShots(db)])
+      const [games, shots] = await Promise.all([fetchCompletedGames(db, CURRENT_SEASON), fetchAllShots(db, CURRENT_SEASON)])
       if (cancelled) return
       const computed = computeAchievementUnlocks(games as any, shots as any)
       setUnlocks(computed)

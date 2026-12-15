@@ -11,7 +11,8 @@ const GAME_WITH_PLAYERS = `
   *,
   player1:players!games_player1_id_fkey (*),
   player2:players!games_player2_id_fkey (*),
-  winner:players!games_winner_id_fkey  (*)
+  winner:players!games_winner_id_fkey  (*),
+  session:sessions (season)
 `
 
 export async function fetchGame(db: SupabaseClient, gameId: string): Promise<GameWithPlayers | null> {
@@ -24,8 +25,9 @@ export async function fetchGame(db: SupabaseClient, gameId: string): Promise<Gam
 }
 
 // Used by stats page and session preview — returns completed games with player + session joins.
-export async function fetchCompletedGames(db: SupabaseClient) {
-  const { data } = await db
+// Pass a season to limit results to that season's sessions.
+export async function fetchCompletedGames(db: SupabaseClient, season?: number) {
+  let query = db
     .from('games')
     .select(`
       id, game_number, session_id, player1_id, player2_id, winner_id, loser_potted_black,
@@ -33,10 +35,11 @@ export async function fetchCompletedGames(db: SupabaseClient) {
       player1:players!games_player1_id_fkey (id, username, display_name),
       player2:players!games_player2_id_fkey (id, username, display_name),
       winner:players!games_winner_id_fkey  (id, username, display_name),
-      session:sessions (id, date)
+      session:sessions!inner (id, date, season)
     `)
     .eq('is_complete', true)
-    .order('created_at', { ascending: true })
+  if (season != null) query = query.eq('session.season', season)
+  const { data } = await query.order('created_at', { ascending: true })
   return (data ?? []) as any[]
 }
 

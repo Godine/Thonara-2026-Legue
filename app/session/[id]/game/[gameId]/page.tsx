@@ -14,6 +14,7 @@ import { getPlayerStats, formatTime, type PlayerStats } from '@/lib/stats'
 import { computeOdds } from '@/lib/odds'
 import { pickTrashTalk } from '@/lib/trash-talk'
 import { GAME_SCHEDULE, PLAYER_STYLES, type PlayerUsername } from '@/lib/game-config'
+import { rulesForSeason } from '@/lib/season'
 import { getStoredPlayer } from '@/components/PlayerGate'
 import PlayerBall from '@/components/PlayerBall'
 import WinCelebration from '@/components/WinCelebration'
@@ -576,11 +577,14 @@ export default function GamePage() {
   const p1Stats = getPlayerStats(shots, p1.id)
   const p2Stats = getPlayerStats(shots, p2.id)
 
+  const rules = rulesForSeason(game.session?.season)
+
   // Whose turn: a pot (no foul) keeps the shooter's turn, a miss switches it.
-  // A foul (error) switches the turn AND grants the new player an extra "free"
-  // shot — their first miss on that extra turn doesn't switch it back.
-  const isP1Turn = (() => {
-    if (shots.length === 0) return true
+  // A foul switches the turn. Under the 2026 house rules the new player also gets
+  // an extra "free" shot (their first miss doesn't switch it back); under Supreme
+  // rules they get ball in hand for a single normal visit instead.
+  const { isP1Turn, foulAdvantage } = (() => {
+    if (shots.length === 0) return { isP1Turn: true, foulAdvantage: false }
     const sorted = [...shots].sort((a, b) => a.shot_number - b.shot_number)
     let currentPlayerId = sorted[0].player_id
     let extraTurn = false
@@ -588,13 +592,17 @@ export default function GamePage() {
       const potted = ((s.balls_potted ?? (s.potted ? 1 : 0)) > 0) && !s.is_error
       if (s.is_error) {
         currentPlayerId = currentPlayerId === p1.id ? p2.id : p1.id
-        extraTurn = true
+        extraTurn = rules.foulAward === 'two-shots'
       } else if (!potted) {
         if (extraTurn) extraTurn = false
         else currentPlayerId = currentPlayerId === p1.id ? p2.id : p1.id
       }
     }
-    return currentPlayerId === p1.id
+    const lastIsFoul = sorted[sorted.length - 1].is_error
+    return {
+      isP1Turn: currentPlayerId === p1.id,
+      foulAdvantage: rules.foulAward === 'ball-in-hand' ? lastIsFoul : extraTurn,
+    }
   })()
 
   const odds = computeOdds(
@@ -730,6 +738,14 @@ export default function GamePage() {
                       {isActiveTurn && <span className="ml-1 text-[10px]">▶</span>}
                       {isWinner && <span className="ml-1">🏆</span>}
                     </p>
+                    {isActiveTurn && foulAdvantage && !manualActivePlayer && (
+                      <span
+                        className="inline-block mt-1 font-heading text-[9px] tracking-widest px-1.5 py-0.5 rounded-full border leading-none"
+                        style={{ color: style?.color, borderColor: `${style?.color}60`, background: `${style?.color}18` }}
+                      >
+                        {rules.foulAward === 'ball-in-hand' ? '✋ BALL IN HAND' : '2 SHOTS'}
+                      </span>
+                    )}
                     <p className="font-body text-[10px] text-pool-chalk-dim mt-0.5 leading-none">
                       {stats.shots} shots
                       {stats.errors > 0 && <span className="text-pool-red"> · {stats.errors} err</span>}
@@ -1189,7 +1205,7 @@ export default function GamePage() {
           >
             <h2 className="font-heading text-2xl tracking-wider text-pool-chalk text-center mb-1">FOUL</h2>
             <p className="font-body text-xs text-pool-chalk-dim text-center mb-5">
-              Turn switches. Mark what happened.
+              {rules.foulSummary} Mark what happened.
             </p>
 
             {/* Cue ball toggle */}

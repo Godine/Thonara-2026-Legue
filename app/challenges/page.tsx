@@ -11,13 +11,13 @@ import { PLAYER_STYLES, type PlayerUsername } from '@/lib/game-config'
 import type { Player } from '@/types/database'
 import type { SessionFull } from '@/lib/queries/sessions'
 import { computeSessionStakes, computeCueRace, STAKES_DH, type SessionStake } from '@/lib/challenges'
-import { computeSeasonProgress } from '@/lib/season'
+import { computeSeasonProgress, CURRENT_SEASON } from '@/lib/season'
 
 const RANK_BADGES = ['🥇', '🥈', '🥉']
 const RANK_LABELS = ['Eats free', 'Pays the table', 'Buys the meal']
 
 export default async function ChallengesPage() {
-  const sessions = await fetchAllSessions(createClient(), 200)
+  const sessions = await fetchAllSessions(createClient(), 200, CURRENT_SEASON)
 
   const allPlayers: Record<string, Player> = {}
   for (const s of sessions) {
@@ -33,12 +33,12 @@ export default async function ChallengesPage() {
 
   const [latest, ...history] = stakedSessions
 
-  const currentYear = new Date().getFullYear()
+  const currentYear = CURRENT_SEASON
   const cueRace = computeCueRace(sessions, currentYear, allPlayers)
   const leaderWins = cueRace[0]?.wins ?? 0
 
   const totalGamesPlayed = sessions.flatMap(s => s.games).filter(g => g.is_complete).length
-  const seasonProgress = computeSeasonProgress(totalGamesPlayed)
+  const seasonProgress = computeSeasonProgress(totalGamesPlayed, CURRENT_SEASON)
   const champion = seasonProgress.isComplete && cueRace[0]
     ? { username: cueRace[0].player.username as PlayerUsername, displayName: cueRace[0].player.display_name, wins: cueRace[0].wins }
     : null
@@ -61,7 +61,7 @@ export default async function ChallengesPage() {
       <section className="mb-8">
         <SectionHeader title="RACE FOR THE CUE" />
         <div className="mt-3">
-          <SeasonCountdown played={totalGamesPlayed} champion={champion} />
+          <SeasonCountdown played={totalGamesPlayed} champion={champion} season={CURRENT_SEASON} />
         </div>
         <div className="bg-pool-surface rounded-2xl border border-pool-border overflow-hidden mt-3">
           <div className="flex items-start gap-2.5 px-4 pt-3 pb-3">

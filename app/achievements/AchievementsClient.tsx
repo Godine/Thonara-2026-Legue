@@ -12,13 +12,15 @@ import {
   computeAllProgress,
   type Rarity,
 } from '@/lib/achievements'
+import { seasonHref } from '@/lib/season'
 
 interface Props {
   games: any[]
   shots: any[]
+  season: number
 }
 
-export default function AchievementsClient({ games, shots }: Props) {
+export default function AchievementsClient({ games, shots, season }: Props) {
   const earned      = computeAllAchievements(games, shots)
   const allProgress = computeAllProgress(games, shots)
   const total       = ACHIEVEMENTS.length
@@ -83,14 +85,14 @@ export default function AchievementsClient({ games, shots }: Props) {
       {/* ── RECORDS LINK ─────────────────────────────────────────────── */}
       <section className="px-4 pb-6">
         <Link
-          href="/records"
+          href={seasonHref('/records', season)}
           className="flex items-center justify-between w-full bg-pool-surface border border-pool-border rounded-2xl px-5 py-4 hover:border-pool-gold/40 hover:bg-pool-gold/5 transition-all active:scale-[0.98]"
         >
           <div className="flex items-center gap-3">
             <span className="text-2xl">🏅</span>
             <div>
-              <p className="font-heading text-base tracking-wide text-pool-chalk leading-none">ALL-TIME RECORDS</p>
-              <p className="font-body text-xs text-pool-chalk-dim mt-0.5">Hall of fame · best numbers ever</p>
+              <p className="font-heading text-base tracking-wide text-pool-chalk leading-none">SEASON {season} RECORDS</p>
+              <p className="font-body text-xs text-pool-chalk-dim mt-0.5">Hall of fame · best numbers this season</p>
             </div>
           </div>
           <span className="text-pool-chalk-dim text-lg">›</span>

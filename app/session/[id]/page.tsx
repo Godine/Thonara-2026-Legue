@@ -50,9 +50,10 @@ export default function SessionPage() {
   }, [id]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
+    if (!session) return
     Promise.all([
-      fetchStandingsBasic(db),
-      fetchCompletedGames(db),
+      fetchStandingsBasic(db, session.season ?? 2026),
+      fetchCompletedGames(db, session.season ?? 2026),
     ]).then(([standingsData, gamesData]) => {
       setStandings(standingsData)
 
@@ -141,7 +142,7 @@ export default function SessionPage() {
 
       setPreviewStats({ form, streaks, h2h: pairs, lastSession })
     })
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [session?.season]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     loadSession()

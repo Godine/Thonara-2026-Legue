@@ -7,6 +7,7 @@ import {
 } from 'recharts'
 import { PLAYER_STYLES, PLAYERS, type PlayerUsername } from '@/lib/game-config'
 import PlayerAvatar from '@/components/PlayerAvatar'
+import { getSeason } from '@/lib/season'
 
 type RawGame = {
   id: string
@@ -26,7 +27,6 @@ type RawShot = {
   potted: boolean
 }
 
-const DEFAULT_TOTAL = 100
 const MC_RUNS = 5000
 
 const PC: Record<PlayerUsername, string> = {
@@ -75,7 +75,8 @@ function SimSlider({
 
 // ─── Main component ───────────────────────────────────────────────────────────
 
-export default function PredictionsClient({ games, shots }: { games: RawGame[]; shots: RawShot[] }) {
+export default function PredictionsClient({ games, shots, season }: { games: RawGame[]; shots: RawShot[]; season: number }) {
+  const DEFAULT_TOTAL = getSeason(season).gameLimit
 
   // ── Model (expensive, runs once per data change) ─────────────────────────
   const model = useMemo(() => {

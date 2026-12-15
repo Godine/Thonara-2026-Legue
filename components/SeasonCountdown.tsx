@@ -1,6 +1,7 @@
 import PlayerAvatar from '@/components/PlayerAvatar'
 import { PLAYER_STYLES, type PlayerUsername } from '@/lib/game-config'
-import { computeSeasonProgress } from '@/lib/season'
+import Link from 'next/link'
+import { computeSeasonProgress, getSeason, RULESETS, CURRENT_SEASON } from '@/lib/season'
 
 export interface SeasonChampion {
   username: PlayerUsername
@@ -11,11 +12,14 @@ export interface SeasonChampion {
 export default function SeasonCountdown({
   played,
   champion,
+  season = CURRENT_SEASON,
 }: {
   played: number
   champion?: SeasonChampion | null
+  season?: number
 }) {
-  const { limit, remaining, pct, isComplete } = computeSeasonProgress(played)
+  const { limit, remaining, pct, isComplete } = computeSeasonProgress(played, season)
+  const rules = RULESETS[getSeason(season).rules]
 
   if (isComplete && champion) {
     const style = PLAYER_STYLES[champion.username]
@@ -31,7 +35,7 @@ export default function SeasonCountdown({
         <div className="absolute inset-0 pointer-events-none opacity-[0.08]"
           style={{ backgroundImage: 'radial-gradient(circle, #c9a227 1.5px, transparent 1.5px)', backgroundSize: '28px 28px' }} />
         <p className="relative text-4xl mb-1">🏆</p>
-        <p className="relative font-heading text-xs tracking-[0.35em] text-pool-gold mb-3">SEASON COMPLETE</p>
+        <p className="relative font-heading text-xs tracking-[0.35em] text-pool-gold mb-3">SEASON {season} COMPLETE</p>
         <div className="relative flex items-center justify-center mb-2" style={{ filter: `drop-shadow(0 0 14px ${style.color}88)` }}>
           <PlayerAvatar username={champion.username} size={64} />
         </div>
@@ -62,10 +66,18 @@ export default function SeasonCountdown({
         />
       </div>
       <p className="font-body text-xs text-pool-chalk-dim mt-2 text-center">
-        {urgent
+        {played === 0
+          ? `Season ${season} hasn't started yet — ${limit} games to crown a champion 🏆`
+          : urgent
           ? `🔥 Only ${remaining} ${remaining === 1 ? 'game' : 'games'} left — a champion is about to be crowned!`
           : `${remaining} games to go until we crown a champion 🏆`}
       </p>
+      <Link
+        href="/rules"
+        className="mt-3 flex items-center justify-center gap-1.5 font-body text-xs text-pool-gold hover:text-pool-gold-light transition-colors"
+      >
+        📜 Played under {rules.name} — read the rules →
+      </Link>
     </div>
   )
 }

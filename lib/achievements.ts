@@ -23,10 +23,10 @@ export const RARITY_ORDER: Rarity[] = ['legendary', 'epic', 'rare', 'common']
 export const ACHIEVEMENTS: Achievement[] = [
   // Legendary
   { id: 'champion',         icon: '🏆', name: 'Champion',         description: 'Win 7 games in a row',                                                    rarity: 'legendary' },
-  { id: 'sharp_shooter',    icon: '🔭', name: 'Sharp Shooter',    description: 'Career accuracy of 72%+ across 30 or more shots',                          rarity: 'legendary' },
+  { id: 'sharp_shooter',    icon: '🔭', name: 'Sharp Shooter',    description: 'Season accuracy of 72%+ across 30 or more shots',                          rarity: 'legendary' },
   { id: 'la_casse_ferme',   icon: '🌪️', name: 'La Casse Ferme!',  description: 'Break and finish the game without the opponent taking a single shot',       rarity: 'legendary' },
   // Epic
-  { id: 'half_century',    icon: '💫', name: 'Half Century',    description: 'Win 50 games across your career',                                              rarity: 'epic'   },
+  { id: 'half_century',    icon: '💫', name: 'Half Century',    description: 'Win 50 games in a season',                                              rarity: 'epic'   },
   { id: 'on_fire',         icon: '⚡', name: 'On Fire',         description: 'Pot 6 balls in a row without missing',                                        rarity: 'epic'   },
   { id: 'flawless',        icon: '💎', name: 'Flawless',        description: 'Win a game with zero misses or errors (min 8 shots)',                          rarity: 'epic'   },
   { id: 'perfect_session', icon: '👑', name: 'Perfect Session', description: 'Win all your games in a single session',                                       rarity: 'epic'   },
@@ -41,7 +41,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'nemesis',         icon: '😈', name: 'Nemesis',         description: 'Beat the same opponent 10 times in a row',                                    rarity: 'rare'   },
   { id: 'wins_30',         icon: '🌟', name: 'Pool Pro',        description: 'Win 30 games in total',                                                      rarity: 'rare'   },
   { id: 'whitewash',       icon: '🌊', name: 'Whitewash',       description: 'Win a game where your opponent plays but fails to pot a single ball',          rarity: 'rare'   },
-  { id: 'century',         icon: '💯', name: 'The Century',     description: 'Pot 100 or more balls across your entire career',                              rarity: 'rare'   },
+  { id: 'century',         icon: '💯', name: 'The Century',     description: 'Pot 100 or more balls in a season',                              rarity: 'rare'   },
   // Common
   { id: 'wins_5',          icon: '⭐', name: 'On The Board',    description: 'Win 5 games in total',                                                       rarity: 'common' },
   { id: 'wins_10',         icon: '💪', name: 'Double Figures',  description: 'Win 10 games in total',                                                      rarity: 'common' },
