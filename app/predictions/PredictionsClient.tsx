@@ -67,7 +67,7 @@ function SimSlider({
       className="w-full h-1.5 rounded-full appearance-none cursor-pointer"
       style={{
         accentColor: color,
-        background: `linear-gradient(to right, ${color} ${fill}%, #1a4731 ${fill}%)`,
+        background: `linear-gradient(to right, ${color} ${fill}%, rgb(var(--pool-border)) ${fill}%)`,
       }}
     />
   )
@@ -379,7 +379,7 @@ export default function PredictionsClient({ games, shots, season }: { games: Raw
               <span className="font-body text-xs text-pool-chalk-dim">🎯 Play to game…</span>
               <span className="font-heading text-lg text-pool-chalk">{totalTarget}</span>
             </div>
-            <SimSlider value={totalTarget} onChange={setTotalTarget} color="#c9a227"
+            <SimSlider value={totalTarget} onChange={setTotalTarget} color="#e6a817"
               min={model.totalPlayed + 6} max={200} step={6} />
             <div className="flex justify-between text-xs text-pool-chalk-dim mt-1">
               <span>{model.totalPlayed + 6}</span>
@@ -452,7 +452,7 @@ export default function PredictionsClient({ games, shots, season }: { games: Raw
                       <span className="font-body text-xs text-pool-gold">{effectivePct}%</span>
                     </div>
                   </div>
-                  <SimSlider value={val} onChange={set} color="#c9a227" min={0} max={100} step={5} />
+                  <SimSlider value={val} onChange={set} color="#e6a817" min={0} max={100} step={5} />
                 </div>
               )
             })}
@@ -495,13 +495,13 @@ export default function PredictionsClient({ games, shots, season }: { games: Raw
           <p className="font-heading text-sm tracking-widest text-pool-chalk-dim mb-4">WINS RACE TO {totalTarget}</p>
           <ResponsiveContainer width="100%" height={210}>
             <LineChart data={chartData} margin={{ top: 5, right: 16, bottom: 0, left: -14 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#1f3525" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#8a8f9640" />
               <XAxis dataKey="games" type="number" domain={[0, totalTarget]} ticks={xTicks}
-                stroke="#7a786f" tick={{ fontSize: 10, fill: '#7a786f' }} tickLine={false} axisLine={false}
+                stroke="#8a8f96" tick={{ fontSize: 10, fill: '#8a8f96' }} tickLine={false} axisLine={false}
                 tickFormatter={(v) => v === totalTarget ? `${v}🎯` : String(v)} />
-              <YAxis stroke="#7a786f" tick={{ fontSize: 10, fill: '#7a786f' }} tickLine={false} axisLine={false} width={28} />
+              <YAxis stroke="#8a8f96" tick={{ fontSize: 10, fill: '#8a8f96' }} tickLine={false} axisLine={false} width={28} />
               <ReTooltip
-                contentStyle={{ background: '#0e1e12', border: '1px solid #1f3525', borderRadius: 8, fontSize: 11, fontFamily: 'inherit' }}
+                contentStyle={{ background: 'rgb(var(--pool-bg))', border: '1px solid rgb(var(--pool-border))', borderRadius: 8, fontSize: 11, fontFamily: 'inherit' }}
                 labelFormatter={(v) => v === totalTarget ? `🎯 Game ${totalTarget} (${isSimulating ? 'simulated' : 'projected'})` : `Game ${v}`}
                 formatter={(value, name) => {
                   const base = (name as string).replace('_p', '') as PlayerUsername
@@ -509,8 +509,8 @@ export default function PredictionsClient({ games, shots, season }: { games: Raw
                   return [`${Math.round(value as number)} wins${isProj ? (isSimulating ? ' (sim.)' : ' (proj.)') : ''}`, PLAYER_STYLES[base]?.label ?? String(name)]
                 }}
               />
-              <ReferenceLine x={model.totalPlayed} stroke="#c9a22760" strokeDasharray="4 2"
-                label={{ value: 'now', position: 'insideTopRight', fontSize: 9, fill: '#c9a227', dy: 2 }} />
+              <ReferenceLine x={model.totalPlayed} stroke="#e6a81760" strokeDasharray="4 2"
+                label={{ value: 'now', position: 'insideTopRight', fontSize: 9, fill: '#e6a817', dy: 2 }} />
               {PLAYERS.map(u => (
                 <Line key={u} type="monotone" dataKey={u} stroke={PC[u]} strokeWidth={2.5}
                   dot={false} connectNulls={false} isAnimationActive={false} />
@@ -529,7 +529,7 @@ export default function PredictionsClient({ games, shots, season }: { games: Raw
               </div>
             ))}
             <div className="flex items-center gap-1.5">
-              <svg width="16" height="4"><line x1="0" y1="2" x2="16" y2="2" stroke="#7a786f" strokeWidth="2" strokeDasharray="4 3" /></svg>
+              <svg width="16" height="4"><line x1="0" y1="2" x2="16" y2="2" stroke="#8a8f96" strokeWidth="2" strokeDasharray="4 3" /></svg>
               <span className="font-body text-xs text-pool-chalk-dim">{isSimulating ? 'simulated' : 'projected'}</span>
             </div>
           </div>

@@ -1,21 +1,15 @@
 import type { Metadata, Viewport } from 'next'
-import { Bebas_Neue, DM_Sans } from 'next/font/google'
+import { Outfit } from 'next/font/google'
 import './globals.css'
 import Navbar from '@/components/Navbar'
 import PlayerGate from '@/components/PlayerGate'
 import ServiceWorkerRegistration from '@/components/ServiceWorkerRegistration'
 import OfflineBanner from '@/components/OfflineBanner'
 
-const bebasNeue = Bebas_Neue({
-  weight: '400',
+const outfit = Outfit({
+  weight: ['300', '400', '500', '600'],
   subsets: ['latin'],
-  variable: '--font-bebas',
-  display: 'swap',
-})
-
-const dmSans = DM_Sans({
-  subsets: ['latin'],
-  variable: '--font-dm-sans',
+  variable: '--font-outfit',
   display: 'swap',
 })
 
@@ -31,7 +25,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#060d08',
+  themeColor: '#0d0f11',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 1,
@@ -40,12 +34,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${bebasNeue.variable} ${dmSans.variable}`} suppressHydrationWarning>
+    <html lang="en" className={outfit.variable} suppressHydrationWarning>
       <head>
         {/* Apply stored theme before first paint to avoid a flash of the wrong theme */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(localStorage.getItem('thonara_theme')==='light'){document.documentElement.classList.add('light');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#f4f1ea')}}catch(e){}`,
+            __html: `try{var t=localStorage.getItem('thonara_theme');if(t==='light'||(!t&&matchMedia('(prefers-color-scheme: light)').matches)){document.documentElement.classList.add('light');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#e4ebf2')}}catch(e){}`,
           }}
         />
       </head>

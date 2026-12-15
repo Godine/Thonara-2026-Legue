@@ -32,9 +32,9 @@ export default function AchievementsClient({ games, shots, season }: Props) {
       {/* ── HERO ─────────────────────────────────────────────────────── */}
       <div className="relative px-4 pt-10 pb-8 text-center overflow-hidden">
         <div className="absolute inset-0 pointer-events-none"
-          style={{ background: 'radial-gradient(ellipse 80% 60% at 50% 0%, #1a4731 0%, transparent 70%)' }} />
+          style={{ background: 'radial-gradient(ellipse 80% 60% at 50% 0%, var(--glow-b) 0%, transparent 70%)' }} />
         <div className="absolute inset-0 pointer-events-none opacity-[0.07]"
-          style={{ backgroundImage: 'radial-gradient(circle, #c9a227 1.5px, transparent 1.5px)', backgroundSize: '36px 36px' }} />
+          style={{ backgroundImage: 'radial-gradient(circle, #e6a817 1.5px, transparent 1.5px)', backgroundSize: '36px 36px' }} />
 
         <p className="font-body text-xs tracking-[0.35em] uppercase text-pool-chalk-dim relative">Thonara League</p>
         <h1 className="font-heading text-[3.5rem] leading-none tracking-widest text-pool-chalk relative mt-1">ACHIEVEMENTS</h1>
@@ -64,7 +64,7 @@ export default function AchievementsClient({ games, shots, season }: Props) {
                 <div className="flex justify-center mb-2" style={{ filter: `drop-shadow(0 0 8px ${style.color}44)` }}>
                   <PlayerAvatar username={u} size={44} />
                 </div>
-                <p className="font-heading text-sm tracking-wide" style={{ color: style.color }}>
+                <p className="font-heading text-sm tracking-wide" style={{ color: style.text }}>
                   {style.label.toUpperCase()}
                 </p>
                 <p className="font-heading text-2xl text-pool-chalk mt-1">
@@ -198,7 +198,7 @@ export default function AchievementsClient({ games, shots, season }: Props) {
                         const text = isEarned ? '✓' : (prog.label ?? `${prog.current}/${prog.target}`)
                         return (
                           <div key={u} className="flex items-center gap-2">
-                            <span className="font-body text-[10px] w-9 shrink-0 truncate" style={{ color: style.color }}>
+                            <span className="font-body text-[10px] w-9 shrink-0 truncate" style={{ color: style.text }}>
                               {style.label}
                             </span>
                             <div className="flex-1 h-1 bg-pool-border rounded-full overflow-hidden">

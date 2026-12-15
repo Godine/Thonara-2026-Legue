@@ -13,12 +13,16 @@ export function getStoredPlayer(): PlayerUsername | null {
   return val && PLAYER_STYLES[val] ? val : null
 }
 
+export const PLAYER_CHANGED_EVENT = 'thonara-player-changed'
+
 export function setStoredPlayer(username: PlayerUsername) {
   localStorage.setItem(PLAYER_KEY, username)
+  window.dispatchEvent(new Event(PLAYER_CHANGED_EVENT))
 }
 
 export function clearStoredPlayer() {
   localStorage.removeItem(PLAYER_KEY)
+  window.dispatchEvent(new Event(PLAYER_CHANGED_EVENT))
 }
 
 export default function PlayerGate() {
@@ -48,7 +52,7 @@ export default function PlayerGate() {
         <PlayerBall number={8} color="#ffffff" size={160} />
       </div>
       <div className="absolute -bottom-10 -right-10 opacity-[0.06] pointer-events-none">
-        <PlayerBall number={9} color="#c9a227" size={200} />
+        <PlayerBall number={9} color="#e6a817" size={200} />
       </div>
       <div className="absolute top-1/2 -translate-y-1/2 -right-16 opacity-[0.04] pointer-events-none">
         <PlayerBall number={1} color="#f5c518" size={180} />
@@ -59,8 +63,8 @@ export default function PlayerGate() {
         <div className="text-center mb-10">
           <div className="flex justify-center mb-5">
             <div className="relative">
-              <div className="absolute inset-0 rounded-full blur-xl opacity-30" style={{ background: '#c9a227' }} />
-              <PlayerBall number={8} color="#c9a227" size={64} className="relative" />
+              <div className="absolute inset-0 rounded-full blur-xl opacity-30" style={{ background: '#e6a817' }} />
+              <PlayerBall number={8} color="#e6a817" size={64} className="relative" />
             </div>
           </div>
           <p className="font-body text-xs tracking-[0.35em] uppercase text-pool-chalk-dim mb-2">
@@ -114,7 +118,7 @@ export default function PlayerGate() {
                 <div className="flex-1">
                   <p
                     className="font-heading text-3xl tracking-widest transition-colors duration-200"
-                    style={{ color: isHovered ? style.color : '#c8c4b5' }}
+                    style={{ color: isHovered ? style.text : 'rgb(var(--pool-chalk))' }}
                   >
                     {style.label.toUpperCase()}
                   </p>
@@ -131,7 +135,7 @@ export default function PlayerGate() {
                 >
                   <path
                     d="M7 4 L13 10 L7 16"
-                    stroke={isHovered ? style.color : '#7a786f'}
+                    stroke={isHovered ? style.color : '#8a8f96'}
                     strokeWidth="2"
                     fill="none"
                     strokeLinecap="round"

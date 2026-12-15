@@ -28,7 +28,7 @@ export default function QuizLeaderboard({ quizKey }: { quizKey: string }) {
               <PlayerAvatar username={username} size={32} />
               <p className="font-body text-sm text-pool-chalk flex-1">{style.label}</p>
               {result ? (
-                <p className="font-heading text-base tracking-wide" style={{ color: style.color }}>
+                <p className="font-heading text-base tracking-wide" style={{ color: style.text }}>
                   {result.score} / {result.total}
                 </p>
               ) : (

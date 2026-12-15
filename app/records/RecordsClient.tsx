@@ -23,9 +23,9 @@ export default function RecordsClient({ games, shots, season }: Props) {
       {/* ── HERO ── */}
       <div className="relative px-4 pt-10 pb-8 text-center overflow-hidden">
         <div className="absolute inset-0 pointer-events-none"
-          style={{ background: 'radial-gradient(ellipse 80% 60% at 50% 0%, #1a4731 0%, transparent 70%)' }} />
+          style={{ background: 'radial-gradient(ellipse 80% 60% at 50% 0%, var(--glow-b) 0%, transparent 70%)' }} />
         <div className="absolute inset-0 pointer-events-none opacity-[0.07]"
-          style={{ backgroundImage: 'radial-gradient(circle, #c9a227 1.5px, transparent 1.5px)', backgroundSize: '36px 36px' }} />
+          style={{ backgroundImage: 'radial-gradient(circle, #e6a817 1.5px, transparent 1.5px)', backgroundSize: '36px 36px' }} />
 
         <Link href={seasonHref('/achievements', season)}
           className="relative inline-block text-pool-chalk-dim text-sm font-body hover:text-pool-gold transition-colors mb-4">
@@ -91,7 +91,7 @@ export default function RecordsClient({ games, shots, season }: Props) {
                       {/* Value */}
                       <p
                         className="font-heading text-3xl tracking-wide shrink-0 leading-none"
-                        style={{ color: holderStyle?.color ?? '#c9a227' }}
+                        style={{ color: holderStyle?.text ?? 'rgb(var(--pool-gold))' }}
                       >
                         {record.value}
                       </p>
@@ -107,7 +107,7 @@ export default function RecordsClient({ games, shots, season }: Props) {
                               <PlayerAvatar username={holder.username} size={28} />
                             </div>
                             <div className="flex-1 min-w-0">
-                              <span className="font-heading text-sm tracking-wide" style={{ color: style.color }}>
+                              <span className="font-heading text-sm tracking-wide" style={{ color: style.text }}>
                                 {style.label.toUpperCase()}
                               </span>
                               {holder.context && (
@@ -117,7 +117,7 @@ export default function RecordsClient({ games, shots, season }: Props) {
                               )}
                             </div>
                             {isTied && (
-                              <span className="font-heading text-base shrink-0" style={{ color: style.color }}>
+                              <span className="font-heading text-base shrink-0" style={{ color: style.text }}>
                                 {record.value}
                               </span>
                             )}

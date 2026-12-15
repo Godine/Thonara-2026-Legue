@@ -41,9 +41,9 @@ export default function NewSessionPage() {
       {/* Header */}
       <div className="relative pt-10 pb-8 text-center overflow-hidden">
         <div className="absolute inset-0 pointer-events-none"
-          style={{ background: 'radial-gradient(ellipse 80% 60% at 50% 0%, #1a4731 0%, transparent 70%)' }} />
+          style={{ background: 'radial-gradient(ellipse 80% 60% at 50% 0%, var(--glow-b) 0%, transparent 70%)' }} />
         <div className="absolute inset-0 pointer-events-none opacity-[0.05]"
-          style={{ backgroundImage: 'radial-gradient(circle, #c9a227 1.5px, transparent 1.5px)', backgroundSize: '30px 30px' }} />
+          style={{ backgroundImage: 'radial-gradient(circle, #e6a817 1.5px, transparent 1.5px)', backgroundSize: '30px 30px' }} />
         <p className="font-body text-[10px] tracking-[0.4em] uppercase text-pool-gold/60 relative mb-2">
           {format(new Date(today + 'T12:00:00'), 'EEEE, MMMM d')}
         </p>
@@ -64,30 +64,17 @@ export default function NewSessionPage() {
               key={count}
               onClick={() => start(count)}
               disabled={loading !== null}
-              className="relative overflow-hidden rounded-2xl border-2 transition-all duration-150 active:scale-[0.96] disabled:opacity-60 text-left"
-              style={{
-                borderColor: loading !== null && !isLoading ? 'rgb(var(--pool-border))' : '#c9a22740',
-                background: isLoading
-                  ? 'linear-gradient(155deg, #1f5c38 0%, #0e2a1a 100%)'
-                  : 'linear-gradient(155deg, #1a3a22 0%, #0e1e12 100%)',
-                boxShadow: isLoading ? '0 0 30px #c9a22730' : undefined,
-              }}
+              className={`relative overflow-hidden rounded-3xl border transition-all duration-150 active:scale-[0.96] disabled:opacity-60 text-left ${isLoading ? '' : 'bg-pool-surface border-pool-border'}`}
+              style={isLoading ? { background: 'var(--ink)', borderColor: 'transparent' } : undefined}
             >
-              {/* dot texture */}
-              <div className="absolute inset-0 opacity-[0.04] pointer-events-none"
-                style={{ backgroundImage: 'radial-gradient(circle, #f0ede6 1px, transparent 1px)', backgroundSize: '16px 16px' }} />
-              {/* inner border glow when active */}
-              {isLoading && (
-                <div className="absolute inset-0 rounded-2xl" style={{ boxShadow: 'inset 0 0 0 1px #c9a22750' }} />
-              )}
 
               <div className="relative px-5 py-6">
                 <p
                   className="font-heading leading-none mb-2"
                   style={{
                     fontSize: '3.5rem',
-                    color: isLoading ? '#e8c547' : '#f0ede6',
-                    textShadow: isLoading ? '0 0 24px #c9a22770' : undefined,
+                    fontWeight: 500,
+                    color: isLoading ? 'var(--ink-text)' : 'rgb(var(--pool-chalk))',
                   }}
                 >
                   {isLoading ? '…' : label}

@@ -174,8 +174,8 @@ export default function PlayerProfileClient({ username, games: _games, shots }: 
     .sort((a, b) => RARITY_ORDER.indexOf(a.rarity) - RARITY_ORDER.indexOf(b.rarity))
 
   const chartTooltipStyle = {
-    contentStyle: { background: '#1a2018', border: '1px solid #2e3a2b', borderRadius: 8, fontFamily: 'Inter', fontSize: 12 },
-    labelStyle:   { color: '#c8c4b5', marginBottom: 4 },
+    contentStyle: { background: 'rgb(var(--pool-bg))', border: '1px solid rgb(var(--pool-border))', borderRadius: 8, fontFamily: 'Inter', fontSize: 12 },
+    labelStyle:   { color: 'rgb(var(--pool-chalk))', marginBottom: 4 },
   }
 
   if (myGames.length === 0) {
@@ -184,7 +184,7 @@ export default function PlayerProfileClient({ username, games: _games, shots }: 
         <div style={{ filter: `drop-shadow(0 0 16px ${style.color}55)` }} className="flex justify-center mb-6">
           <PlayerAvatar username={username} size={80} />
         </div>
-        <p className="font-heading text-2xl tracking-widest mb-2" style={{ color: style.color }}>
+        <p className="font-heading text-2xl tracking-widest mb-2" style={{ color: style.text }}>
           {style.label.toUpperCase()}
         </p>
         <p className="font-body text-sm text-pool-chalk-dim mb-6">No games played yet.</p>
@@ -218,7 +218,7 @@ export default function PlayerProfileClient({ username, games: _games, shots }: 
 
           <div className="flex items-center gap-2 mt-4">
             <span className="text-2xl">{RANK_BADGES[rank - 1] ?? ''}</span>
-            <h1 className="font-heading text-4xl tracking-widest" style={{ color: style.color }}>
+            <h1 className="font-heading text-4xl tracking-widest" style={{ color: style.text }}>
               {style.label.toUpperCase()}
             </h1>
           </div>
@@ -233,7 +233,7 @@ export default function PlayerProfileClient({ username, games: _games, shots }: 
 
           {currentStreak > 1 && (
             <div className="mt-3 px-3 py-1 rounded-full font-heading text-xs tracking-widest text-pool-gold"
-              style={{ background: '#c9a22714', border: '1px solid #c9a22733' }}>
+              style={{ background: '#e6a81714', border: '1px solid #e6a81733' }}>
               🔥 {currentStreak} game winning streak
             </div>
           )}
@@ -264,7 +264,7 @@ export default function PlayerProfileClient({ username, games: _games, shots }: 
           <SectionHeader title="SHOT DNA" color={style.color} />
           <div className="bg-pool-surface rounded-2xl border p-4 mt-3" style={{ borderColor: `${style.color}22` }}>
             <div className="flex items-baseline justify-between mb-2">
-              <span className="font-heading text-5xl" style={{ color: style.color }}>{accuracy}%</span>
+              <span className="font-heading text-5xl" style={{ color: style.text }}>{accuracy}%</span>
               <span className="font-body text-xs text-pool-chalk-dim">{myShots.length} shots · {potsPerGame}/game</span>
             </div>
             <div className="h-3 bg-pool-border rounded-full overflow-hidden mb-4">
@@ -349,7 +349,7 @@ export default function PlayerProfileClient({ username, games: _games, shots }: 
                 className="w-8 h-8 rounded-full flex items-center justify-center font-heading text-sm"
                 style={{
                   background: win ? `${style.color}22` : 'rgb(var(--pool-surface))',
-                  color:      win ? style.color        : '#7a786f',
+                  color:      win ? style.text        : '#8a8f96',
                   border:     `2px solid ${win ? style.color + '55' : 'rgb(var(--pool-border))'}`,
                 }}
               >
@@ -367,9 +367,9 @@ export default function PlayerProfileClient({ username, games: _games, shots }: 
           <div className="bg-pool-surface rounded-2xl border border-pool-border p-4 mt-3">
             <ResponsiveContainer width="100%" height={140}>
               <LineChart data={accuracyTrend} margin={{ top: 4, right: 4, bottom: 0, left: -20 }}>
-                <XAxis dataKey="label" tick={{ fill: '#7a786f', fontSize: 10, fontFamily: 'Inter' }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fill: '#7a786f', fontSize: 10, fontFamily: 'Inter' }} axisLine={false} tickLine={false} unit="%" domain={[25, 75]} />
-                <Tooltip {...chartTooltipStyle} itemStyle={{ color: style.color }}
+                <XAxis dataKey="label" tick={{ fill: '#8a8f96', fontSize: 10, fontFamily: 'Inter' }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fill: '#8a8f96', fontSize: 10, fontFamily: 'Inter' }} axisLine={false} tickLine={false} unit="%" domain={[25, 75]} />
+                <Tooltip {...chartTooltipStyle} itemStyle={{ color: style.text }}
                   formatter={(v: number) => [`${v}%`, 'Accuracy']} />
                 <Line type="monotone" dataKey="acc" name="Accuracy"
                   stroke={style.color} strokeWidth={2.5}

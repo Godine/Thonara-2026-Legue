@@ -28,7 +28,7 @@ export default function EloRatingChart({
               <div style={{ filter: `drop-shadow(0 0 8px ${style.color}44)` }}>
                 <PlayerAvatar username={u} size={40} />
               </div>
-              <p className="font-heading text-2xl leading-none tabular-nums" style={{ color: style.color }}>
+              <p className="font-heading text-2xl leading-none tabular-nums" style={{ color: style.text }}>
                 {rating}
               </p>
               <p className={`font-body text-[10px] tabular-nums ${delta >= 0 ? 'text-pool-green-bright' : 'text-pool-red'}`}>
@@ -44,23 +44,23 @@ export default function EloRatingChart({
           <LineChart data={eloAtSession} margin={{ top: 4, right: 4, bottom: 0, left: -12 }}>
             <XAxis
               dataKey="label"
-              tick={{ fontSize: 9, fill: '#7a786f' }}
+              tick={{ fontSize: 9, fill: '#8a8f96' }}
               axisLine={false}
               tickLine={false}
             />
             <YAxis
-              tick={{ fontSize: 9, fill: '#7a786f' }}
+              tick={{ fontSize: 9, fill: '#8a8f96' }}
               axisLine={false}
               tickLine={false}
               domain={['auto', 'auto']}
             />
             <Tooltip
               contentStyle={{
-                background: '#0e1e12',
-                border: '1px solid #1f3525',
+                background: 'rgb(var(--pool-bg))',
+                border: '1px solid rgb(var(--pool-border))',
                 borderRadius: '10px',
                 fontSize: '11px',
-                color: '#f0ede6',
+                color: 'rgb(var(--pool-chalk))',
               }}
             />
             {PLAYERS.map(u => (

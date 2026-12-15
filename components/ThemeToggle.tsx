@@ -9,7 +9,7 @@ type Theme = 'light' | 'dark'
 export function applyTheme(theme: Theme) {
   document.documentElement.classList.toggle('light', theme === 'light')
   const meta = document.querySelector('meta[name="theme-color"]')
-  if (meta) meta.setAttribute('content', theme === 'light' ? '#f4f1ea' : '#060d08')
+  if (meta) meta.setAttribute('content', theme === 'light' ? '#e4ebf2' : '#0d0f11')
 }
 
 export default function ThemeToggle() {

@@ -86,7 +86,7 @@ export default async function ChallengesPage() {
                     </span>
                     <PlayerAvatar username={entry.player.username as PlayerUsername} size={36} />
                     <div className="flex-1 min-w-0">
-                      <p className="font-heading text-sm tracking-wide leading-none" style={{ color: style?.color }}>
+                      <p className="font-heading text-sm tracking-wide leading-none" style={{ color: style?.text }}>
                         {style?.label.toUpperCase() ?? entry.player.display_name.toUpperCase()}
                       </p>
                       <div className="w-full h-1.5 bg-pool-border rounded-full overflow-hidden mt-1.5">
@@ -98,7 +98,7 @@ export default async function ChallengesPage() {
                     </div>
                     <span
                       className="font-heading text-2xl leading-none shrink-0"
-                      style={{ color: i === 0 && entry.wins > 0 ? style?.color : undefined }}
+                      style={{ color: i === 0 && entry.wins > 0 ? style?.text : undefined }}
                     >
                       {entry.wins}
                       <span className="font-body text-xs text-pool-chalk-dim ml-1">W</span>
@@ -216,7 +216,7 @@ function StakeRow({ stake }: { stake: SessionStake }) {
       </span>
       <PlayerAvatar username={stake.player.username as PlayerUsername} size={36} />
       <div className="flex-1 min-w-0">
-        <p className="font-heading text-sm tracking-wide leading-none" style={{ color: style?.color }}>
+        <p className="font-heading text-sm tracking-wide leading-none" style={{ color: style?.text }}>
           {style?.label.toUpperCase() ?? stake.player.display_name.toUpperCase()}
         </p>
         <p className="font-body text-xs text-pool-chalk-dim mt-1">

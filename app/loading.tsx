@@ -24,7 +24,7 @@ export default function HomeLoading() {
         <div
           className="absolute inset-y-0 left-0 w-16 rounded-full"
           style={{
-            background: 'linear-gradient(90deg, transparent, #c9a227, transparent)',
+            background: 'linear-gradient(90deg, transparent, #e6a817, transparent)',
             animation: 'cueSweep 1.4s ease-in-out infinite',
           }}
         />

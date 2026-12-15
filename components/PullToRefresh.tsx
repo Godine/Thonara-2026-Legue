@@ -69,7 +69,7 @@ export default function PullToRefresh() {
       className="fixed inset-x-0 top-0 z-50 flex items-end justify-center pb-2 pointer-events-none overflow-hidden"
       style={{
         height: pullY,
-        background: 'linear-gradient(to bottom, #1a4731 0%, transparent 100%)',
+        background: 'linear-gradient(to bottom, var(--glow-b) 0%, transparent 100%)',
         transition: refreshing ? 'none' : 'height 0.3s cubic-bezier(0.25,0.46,0.45,0.94)',
       }}
     >

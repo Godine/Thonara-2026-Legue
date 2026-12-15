@@ -4,8 +4,8 @@ export default function HistoryLoading() {
       <div
         className="w-14 h-14 rounded-full flex items-center justify-center text-2xl"
         style={{
-          background: 'radial-gradient(circle at 35% 35%, #c9a22766, #c9a22722)',
-          border: '2px solid #c9a22733',
+          background: 'radial-gradient(circle at 35% 35%, #e6a81766, #e6a81722)',
+          border: '2px solid #e6a81733',
           animation: 'histPulse 1.3s ease-in-out infinite',
         }}
       >

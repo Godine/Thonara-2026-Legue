@@ -5,10 +5,10 @@ export default function AchievementsLoading() {
         <div
           className="w-16 h-16 rounded-full flex items-center justify-center text-3xl"
           style={{
-            background: 'radial-gradient(circle at 35% 35%, #c9a22799, #c9a22733)',
-            border: '2px solid #c9a22744',
+            background: 'radial-gradient(circle at 35% 35%, #e6a81799, #e6a81733)',
+            border: '2px solid #e6a81744',
             animation: 'achieveSpin 1.2s ease-in-out infinite',
-            boxShadow: '0 0 24px #c9a22733',
+            boxShadow: '0 0 24px #e6a81733',
           }}
         >
           🏅

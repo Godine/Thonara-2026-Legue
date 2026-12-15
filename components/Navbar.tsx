@@ -148,9 +148,9 @@ export default function Navbar() {
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 shrink-0 group">
             <svg width="18" height="18" viewBox="0 0 18 18" className="shrink-0">
-              <circle cx="9" cy="9" r="9" fill="#c9a227" opacity="0.15" />
-              <circle cx="9" cy="9" r="6" fill="#c9a227" opacity="0.4" />
-              <circle cx="9" cy="9" r="3.5" fill="#c9a227" />
+              <circle cx="9" cy="9" r="9" fill="#e6a817" opacity="0.15" />
+              <circle cx="9" cy="9" r="6" fill="#e6a817" opacity="0.4" />
+              <circle cx="9" cy="9" r="3.5" fill="#e6a817" />
             </svg>
             <span className="font-heading text-lg tracking-widest text-pool-chalk group-hover:text-pool-gold transition-colors">
               THONARA
@@ -251,7 +251,7 @@ export default function Navbar() {
                             </div>
                             <div className="min-w-0 flex-1">
                               <p className="font-body text-sm text-pool-chalk leading-snug">
-                                <span style={{ color: pStyle.color }} className="font-semibold">{pStyle.label}</span>
+                                <span style={{ color: pStyle.text }} className="font-semibold">{pStyle.label}</span>
                                 {' '}unlocked <span className="text-pool-gold">{badge?.name ?? u.badgeId}</span>
                               </p>
                               <p className="text-xs font-body text-pool-chalk-dim mt-0.5">
@@ -286,7 +286,7 @@ export default function Navbar() {
                   className="flex items-center gap-2 bg-pool-surface border border-pool-border rounded-xl px-2.5 py-1.5 hover:border-pool-gold/40 transition-all active:scale-95"
                 >
                   <PlayerAvatar username={username} size={24} />
-                  <span className="font-heading text-sm tracking-wide hidden xs:inline" style={{ color: style.color }}>
+                  <span className="font-heading text-sm tracking-wide hidden xs:inline" style={{ color: style.text }}>
                     {style.label.toUpperCase()}
                   </span>
                   {/* Chevron */}
@@ -302,7 +302,7 @@ export default function Navbar() {
                 <div className="flex items-center gap-2 bg-pool-surface border border-dashed border-pool-border rounded-xl px-2.5 py-1.5 opacity-60">
                   <svg width="22" height="22" viewBox="0 0 22 22">
                     <circle cx="11" cy="11" r="10" fill="rgb(var(--pool-border))" />
-                    <circle cx="11" cy="11" r="6" fill="rgb(var(--pool-border))" stroke="#2e4a35" strokeWidth="1" />
+                    <circle cx="11" cy="11" r="6" fill="rgb(var(--pool-border))" stroke="#8a8f96" strokeWidth="1" />
                     <text x="11" y="15" textAnchor="middle" fontSize="8" fill="rgb(var(--pool-chalk-dim))" fontFamily="DM Sans, sans-serif" fontWeight="700">?</text>
                   </svg>
                   <span className="font-body text-xs text-pool-chalk-dim hidden xs:inline">Who are you?</span>
@@ -315,7 +315,7 @@ export default function Navbar() {
                   <div className="flex items-center gap-3 px-4 py-3 border-b border-pool-border">
                     <PlayerAvatar username={username} size={36} />
                     <div className="min-w-0">
-                      <p className="font-heading text-base tracking-widest leading-none" style={{ color: style.color }}>
+                      <p className="font-heading text-base tracking-widest leading-none" style={{ color: style.text }}>
                         {style.label.toUpperCase()}
                       </p>
                       <p className="font-body text-xs text-pool-chalk-dim mt-1">Currently playing as</p>

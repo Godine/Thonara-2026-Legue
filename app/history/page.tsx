@@ -159,7 +159,7 @@ export default async function HistoryPage() {
                             </span>
                             <PlayerAvatar username={s.player.username as PlayerUsername} size={32} />
                             <div className="flex-1 min-w-0">
-                              <p className="font-heading text-sm tracking-wide leading-none" style={{ color: style?.color }}>
+                              <p className="font-heading text-sm tracking-wide leading-none" style={{ color: style?.text }}>
                                 {s.player.display_name.toUpperCase()}
                               </p>
                               {s.played > 0 && (
@@ -172,7 +172,7 @@ export default async function HistoryPage() {
                               )}
                             </div>
                             <div className="text-right shrink-0">
-                              <span className="font-heading text-2xl leading-none" style={{ color: isLeader ? style?.color : undefined }}>
+                              <span className="font-heading text-2xl leading-none" style={{ color: isLeader ? style?.text : undefined }}>
                                 {s.wins}
                               </span>
                               <span className="font-body text-xs text-pool-chalk-dim ml-1">W</span>
@@ -257,7 +257,7 @@ export default async function HistoryPage() {
                             return (
                               <div key={player.id} className="flex flex-col items-center py-2.5 gap-1">
                                 <PlayerAvatar username={player.username as PlayerUsername} size={28} />
-                                <span className="font-heading text-lg leading-none" style={{ color: w > 0 ? style?.color : undefined }}>
+                                <span className="font-heading text-lg leading-none" style={{ color: w > 0 ? style?.text : undefined }}>
                                   {w}
                                 </span>
                                 <span className="font-body text-[10px] text-pool-chalk-dim">

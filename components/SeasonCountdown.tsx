@@ -33,7 +33,7 @@ export default function SeasonCountdown({
         }}
       >
         <div className="absolute inset-0 pointer-events-none opacity-[0.08]"
-          style={{ backgroundImage: 'radial-gradient(circle, #c9a227 1.5px, transparent 1.5px)', backgroundSize: '28px 28px' }} />
+          style={{ backgroundImage: 'radial-gradient(circle, #e6a817 1.5px, transparent 1.5px)', backgroundSize: '28px 28px' }} />
         <p className="relative text-4xl mb-1">🏆</p>
         <p className="relative font-heading text-xs tracking-[0.35em] text-pool-gold mb-3">SEASON {season} COMPLETE</p>
         <div className="relative flex items-center justify-center mb-2" style={{ filter: `drop-shadow(0 0 14px ${style.color}88)` }}>
@@ -60,8 +60,8 @@ export default function SeasonCountdown({
           className="h-full rounded-full transition-all"
           style={{
             width: `${pct}%`,
-            background: 'linear-gradient(90deg, #c9a227, #e8c547)',
-            boxShadow: '0 0 12px #c9a22799',
+            background: 'linear-gradient(90deg, #e6a817, #f4c14d)',
+            boxShadow: '0 0 12px #e6a81799',
           }}
         />
       </div>

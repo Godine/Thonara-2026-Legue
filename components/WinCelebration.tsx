@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { PLAYER_STYLES, type PlayerUsername } from '@/lib/game-config'
 import type { Player } from '@/types/database'
 
-const CONF_COLORS = ['#f5c518', '#60a5fa', '#f87171', '#22c55e', '#c9a227', '#e8c547', '#f0ede6', '#ffffff']
+const CONF_COLORS = ['#f5c518', '#60a5fa', '#f87171', '#22c55e', '#e6a817', '#f4c14d', '#f0ede6', '#ffffff']
 
 // Precomputed confetti data — deterministic so no re-calculation on render
 const CONFETTI = Array.from({ length: 40 }, (_, i) => ({
@@ -84,7 +84,7 @@ export default function WinCelebration({ winner, loser, onDismiss }: Props) {
           onClick={e => e.stopPropagation()}
         >
           {/* Trophy */}
-          <div style={{ fontSize: 64, lineHeight: 1, filter: 'drop-shadow(0 0 24px #c9a22780)' }}>🏆</div>
+          <div style={{ fontSize: 64, lineHeight: 1, filter: 'drop-shadow(0 0 24px #e6a81780)' }}>🏆</div>
 
           {/* Winner photo */}
           <div style={{
@@ -113,7 +113,7 @@ export default function WinCelebration({ winner, loser, onDismiss }: Props) {
 
           {/* Winner name */}
           <div>
-            <p className="font-heading text-4xl tracking-widest" style={{ color: winStyle?.color }}>
+            <p className="font-heading text-4xl tracking-widest" style={{ color: winStyle?.text }}>
               {winner.display_name.toUpperCase()}
             </p>
             <p className="font-heading text-lg tracking-widest text-pool-chalk-dim">WINS THE GAME</p>

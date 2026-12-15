@@ -15,7 +15,7 @@ export default function SeasonSwitcher({ season, basePath }: { season: number; b
             aria-current={active ? 'page' : undefined}
             className={`font-heading text-sm tracking-widest px-3 py-1 rounded-full border transition-colors ${
               active
-                ? 'border-pool-gold/60 bg-pool-gold/10 text-pool-gold-light'
+                ? 'chip-gold border-transparent'
                 : 'border-pool-border text-pool-chalk-dim hover:text-pool-chalk hover:border-pool-chalk/30'
             }`}
           >

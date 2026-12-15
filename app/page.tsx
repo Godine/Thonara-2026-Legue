@@ -15,6 +15,7 @@ import PullToRefresh from '@/components/PullToRefresh'
 import FlipBadgeCard from '@/components/FlipBadgeCard'
 import SeasonCountdown from '@/components/SeasonCountdown'
 import EloRatingChart from '@/components/EloRatingChart'
+import HomeHero from '@/components/HomeHero'
 import { PLAYERS, PLAYER_STYLES, type PlayerUsername } from '@/lib/game-config'
 import { buildFirstShotMap, sortGamesByPlayOrder } from '@/lib/stats'
 import { CURRENT_SEASON, SEASONS, computeSeasonProgress } from '@/lib/season'
@@ -70,6 +71,21 @@ async function LiveBannerStream() {
   )
 }
 
+async function HeroStream() {
+  const standings = await fetchStandings(createClient(), CURRENT_SEASON)
+  return <HomeHero standings={standings} season={CURRENT_SEASON} />
+}
+
+function HeroSkeleton() {
+  return (
+    <section className="px-4 pt-6 pb-4 space-y-3 animate-pulse">
+      <div className="h-10 w-56 rounded-lg bg-pool-border" />
+      <div className="h-[200px] rounded-3xl bg-pool-surface border border-pool-border" />
+      <div className="h-[76px] rounded-[26px] bg-pool-surface border border-pool-border" />
+    </section>
+  )
+}
+
 async function StandingsStream() {
   const db = createClient()
   const standings = await fetchStandings(db, CURRENT_SEASON)
@@ -114,13 +130,13 @@ async function StandingsStream() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2">
-                        <p className="font-heading text-lg tracking-wide leading-none" style={{ color: style.color }}>
+                        <p className="font-heading text-lg tracking-wide leading-none" style={{ color: style.text }}>
                           {player.display_name.toUpperCase()}
                         </p>
                         {isLeader && leaderWins > 0 && (
                           <span
                             className="font-heading text-[9px] tracking-widest px-1.5 py-0.5 rounded-full border shrink-0"
-                            style={{ color: style.color, background: `${style.color}12`, borderColor: `${style.color}33` }}
+                            style={{ color: style.text, background: `${style.color}12`, borderColor: `${style.color}33` }}
                           >
                             LEADER
                           </span>
@@ -140,7 +156,7 @@ async function StandingsStream() {
                       </p>
                     </div>
                     <div className="text-right shrink-0">
-                      <p className="font-heading text-5xl leading-none" style={{ color: style.color }}>
+                      <p className="font-heading text-5xl leading-none" style={{ color: style.text }}>
                         {player.wins}
                       </p>
                       {gap > 0 ? (
@@ -192,7 +208,7 @@ async function SeasonCountdownStream() {
           <PlayerAvatar username={prevChampion.username as PlayerUsername} size={36} />
           <div className="flex-1 min-w-0">
             <p className="font-heading text-[10px] tracking-[0.3em] text-pool-gold leading-none">{prevSeason} CHAMPION</p>
-            <p className="font-heading text-lg tracking-wide leading-tight mt-1" style={{ color: prevStyle.color }}>
+            <p className="font-heading text-lg tracking-wide leading-tight mt-1" style={{ color: prevStyle.text }}>
               {prevChampion.display_name.toUpperCase()}
               <span className="font-body text-xs text-pool-chalk-dim ml-2 normal-case tracking-normal">{prevChampion.wins} wins</span>
             </p>
@@ -301,7 +317,7 @@ async function NearBadgesStream() {
             {/* Player label */}
             <div className="flex items-center gap-1.5 px-0.5">
               <PlayerAvatar username={username} size={20} />
-              <span className="font-body text-xs truncate" style={{ color: style?.color }}>
+              <span className="font-body text-xs truncate" style={{ color: style?.text }}>
                 {style?.label}
               </span>
             </div>
@@ -432,77 +448,10 @@ export default function Dashboard() {
     <div className="max-w-lg mx-auto animate-fade-in">
       <PullToRefresh />
 
-      {/* ── HERO ─────────────────────────────────────────────────────── */}
-      <div className="relative px-4 pt-10 pb-2 text-center overflow-hidden">
-        {/* Felt glow */}
-        <div className="absolute inset-0 pointer-events-none"
-          style={{ background: 'radial-gradient(ellipse 80% 60% at 50% 0%, #1a4731 0%, transparent 70%)' }} />
-        {/* Rail diamond spots */}
-        <div className="absolute inset-0 pointer-events-none opacity-[0.07]"
-          style={{ backgroundImage: 'radial-gradient(circle, #c9a227 1.5px, transparent 1.5px)', backgroundSize: '36px 36px' }} />
-
-        <p className="font-body text-xs tracking-[0.35em] uppercase text-pool-chalk-dim relative">
-          Season {CURRENT_SEASON}
-        </p>
-        <h1 className="font-heading text-[4.5rem] leading-none tracking-widest text-pool-chalk relative mt-1">
-          THONARA
-        </h1>
-        <h2 className="font-heading text-3xl tracking-[0.5em] gold-shimmer relative">
-          LEAGUE
-        </h2>
-
-        {/* 8-ball divider */}
-        <div className="relative my-5 flex items-center gap-3">
-          <div className="flex-1 h-px bg-gradient-to-r from-transparent to-pool-gold/30" />
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-            <circle cx="9" cy="9" r="9" fill="#111" />
-            <circle cx="9" cy="9" r="4.5" fill="white" />
-            <text x="9" y="12.5" textAnchor="middle" fontSize="6" fontWeight="bold" fill="#111">8</text>
-          </svg>
-          <div className="flex-1 h-px bg-gradient-to-l from-transparent to-pool-gold/30" />
-        </div>
-
-        {/* ── RACK EM UP ── */}
-        <div className="relative px-0 pb-2">
-          <Link
-            href="/session/new"
-            className="relative block overflow-hidden rounded-3xl transition-all duration-150 active:scale-[0.97]"
-            style={{ boxShadow: '0 0 48px #c9a22728, 0 0 120px #c9a22710' }}
-          >
-            {/* Felt backing */}
-            <div className="absolute inset-0" style={{ background: 'linear-gradient(155deg, #1f5c38 0%, #0e2a1a 55%, #0d1f10 100%)' }} />
-            {/* Subtle dot weave */}
-            <div className="absolute inset-0 opacity-[0.05]" style={{ backgroundImage: 'radial-gradient(circle, #f0ede6 1px, transparent 1px)', backgroundSize: '18px 18px' }} />
-            {/* Gold diagonal shimmer */}
-            <div className="absolute inset-0" style={{ background: 'linear-gradient(110deg, transparent 25%, #c9a2270a 50%, transparent 75%)' }} />
-            {/* Inner border glow */}
-            <div className="absolute inset-0 rounded-3xl" style={{ boxShadow: 'inset 0 0 0 1.5px #c9a22745' }} />
-
-            <div className="relative flex items-center justify-between px-7 py-6">
-              <div className="text-left">
-                <p className="font-body text-[10px] tracking-[0.4em] uppercase mb-2 leading-none" style={{ color: '#c9a22780' }}>
-                  New Session
-                </p>
-                <p
-                  className="font-heading text-[2.6rem] leading-none tracking-wider"
-                  style={{ color: '#e8c547', textShadow: '0 0 28px #c9a22780, 0 2px 0 #7a6000' }}
-                >
-                  RACK&nbsp;'EM UP
-                </p>
-                <p className="font-body text-[11px] mt-2 leading-none" style={{ color: '#f0ede640' }}>
-                  3 players · let&apos;s play
-                </p>
-              </div>
-              <div
-                className="shrink-0 text-[3.2rem] leading-none ml-4"
-                style={{ filter: 'drop-shadow(0 0 14px #c9a22790) drop-shadow(0 0 3px #000)' }}
-              >
-                🎱
-              </div>
-            </div>
-          </Link>
-        </div>
-      </div>
+      {/* ── GREETING + MY SEASON + ACTIONS (streams in) ─────────────── */}
+      <Suspense fallback={<HeroSkeleton />}>
+        <HeroStream />
+      </Suspense>
 
       {/* ── LIVE GAME BANNER (streams in) ────────────────────────────── */}
       <Suspense fallback={null}>

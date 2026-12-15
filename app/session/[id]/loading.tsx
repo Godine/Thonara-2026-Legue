@@ -5,7 +5,7 @@ export default function SessionLoading() {
         className="w-12 h-12 rounded-full border-2"
         style={{
           borderColor: 'rgb(var(--pool-border))',
-          borderTopColor: '#c9a227',
+          borderTopColor: '#e6a817',
           animation: 'sessionSpin 0.9s linear infinite',
         }}
       />

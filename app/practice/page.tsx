@@ -174,7 +174,7 @@ export default function PracticePage() {
                         style={isSelected ? { borderColor: s.color, backgroundColor: s.color + '18' } : {}}
                       >
                         <PlayerBall number={s.number} color={s.color} size={28} />
-                        <span className="font-heading text-base tracking-wide" style={{ color: isSelected ? s.color : '#7a786f' }}>
+                        <span className="font-heading text-base tracking-wide" style={{ color: isSelected ? s.color : '#8a8f96' }}>
                           {s.label.toUpperCase()}
                         </span>
                       </button>
@@ -269,7 +269,7 @@ export default function PracticePage() {
               <div key={name} className={`rounded-2xl border p-4 ${isWinner ? 'bg-pool-gold/10 border-pool-gold/40' : 'bg-pool-surface border-pool-border'}`}>
                 <div className="flex items-center gap-2 mb-3">
                   <PlayerBall number={style.number} color={style.color} size={24} />
-                  <span className="font-heading text-sm tracking-wide" style={{ color: style.color }}>
+                  <span className="font-heading text-sm tracking-wide" style={{ color: style.text }}>
                     {style.label.toUpperCase()}
                   </span>
                   {isWinner && <span className="ml-auto text-sm">🏆</span>}
@@ -354,9 +354,9 @@ export default function PracticePage() {
           <div>
             <p className="font-body text-xs tracking-widest uppercase text-pool-chalk-dim">Practice · Not saved</p>
             <h1 className="font-heading text-3xl tracking-wider text-pool-chalk leading-tight">
-              <span style={{ color: p1Style.color }}>{p1Style.label.toUpperCase()}</span>
+              <span style={{ color: p1Style.text }}>{p1Style.label.toUpperCase()}</span>
               <span className="text-pool-chalk-dim text-xl"> vs </span>
-              <span style={{ color: p2Style.color }}>{p2Style.label.toUpperCase()}</span>
+              <span style={{ color: p2Style.text }}>{p2Style.label.toUpperCase()}</span>
             </h1>
           </div>
           <span className="text-xs font-body text-pool-chalk-dim bg-pool-surface px-3 py-1 rounded-full border border-pool-border">
@@ -375,7 +375,7 @@ export default function PracticePage() {
           <div key={name} className="rounded-2xl border p-3 bg-pool-surface border-pool-border">
             <div className="flex items-center gap-2 mb-2">
               <PlayerBall number={style.number} color={style.color} size={28} />
-              <span className="font-heading text-base tracking-wide" style={{ color: style.color }}>
+              <span className="font-heading text-base tracking-wide" style={{ color: style.text }}>
                 {style.label.toUpperCase()}
               </span>
             </div>
@@ -407,7 +407,7 @@ export default function PracticePage() {
                       aria-label="How odds are calculated"
                     >ⓘ</button>
                   </div>
-                  <span className="font-heading text-base" style={{ color: style.color }}>{oddsVal}%</span>
+                  <span className="font-heading text-base" style={{ color: style.text }}>{oddsVal}%</span>
                 </div>
                 <div className="h-1 bg-pool-border rounded-full overflow-hidden mt-1">
                   <div className="h-full rounded-full transition-all duration-500"
@@ -497,7 +497,7 @@ export default function PracticePage() {
                 return (
                   <div key={name} className={`flex flex-col gap-2 transition-all duration-100 ${isFlashing ? 'scale-[0.97] brightness-125' : ''}`}>
                     <div className="text-center py-1">
-                      <span className="font-heading text-sm tracking-widest" style={{ color: style.color }}>
+                      <span className="font-heading text-sm tracking-widest" style={{ color: style.text }}>
                         {style.label.toUpperCase()}
                       </span>
                     </div>
@@ -537,7 +537,7 @@ export default function PracticePage() {
             {shots.slice(-5).reverse().map((shot, i) => {
               const s = PLAYER_STYLES[shot.playerId]
               const label = shot.isError ? '⚠ Error' : shot.isLucky ? '★ Lucky' : shot.potted ? '● Potted' : '✕ Miss'
-              const color = shot.isError ? '#ef4444' : shot.isLucky ? '#c9a227' : shot.potted ? '#22c55e' : '#7a786f'
+              const color = shot.isError ? '#ef4444' : shot.isLucky ? '#e6a817' : shot.potted ? '#22c55e' : '#8a8f96'
               return (
                 <div key={shot.id} className={`flex items-center gap-3 px-4 py-2 ${i === 0 ? 'bg-pool-border/20' : ''}`}>
                   <span className="font-body text-xs text-pool-chalk-dim w-6">#{shots.length - i}</span>

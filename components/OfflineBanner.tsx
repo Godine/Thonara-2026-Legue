@@ -38,8 +38,8 @@ export default function OfflineBanner() {
     <div
       className="fixed top-14 inset-x-0 z-40 flex items-center justify-center gap-2 py-2 font-body text-xs tracking-wide"
       style={{
-        background: status === 'offline' ? '#7a2020' : '#1a4731',
-        color: '#f0ede6',
+        background: status === 'offline' ? '#a8322b' : '#1e8a4c',
+        color: '#ffffff',
       }}
     >
       {status === 'offline' ? (

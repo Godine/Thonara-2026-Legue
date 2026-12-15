@@ -4,10 +4,10 @@ export default function PlayerLoading() {
       <div
         className="w-20 h-20 rounded-full"
         style={{
-          background: 'radial-gradient(circle at 35% 35%, #c9a22799, #c9a22744 55%, #c9a22711)',
-          border: '2px solid #c9a22744',
+          background: 'radial-gradient(circle at 35% 35%, #e6a81799, #e6a81744 55%, #e6a81711)',
+          border: '2px solid #e6a81744',
           animation: 'profileSpin 1s linear infinite',
-          boxShadow: '0 0 24px #c9a22733',
+          boxShadow: '0 0 24px #e6a81733',
         }}
       />
       <p className="font-heading text-sm tracking-[0.25em] text-pool-chalk-dim">LOADING PROFILE…</p>

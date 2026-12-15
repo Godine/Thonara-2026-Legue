@@ -24,7 +24,7 @@ export default function TipsPage() {
 
   const doneCount   = currentUser ? articles.filter(t => isCompletedByMe(t.slug)).length : 0
   const allDone     = !loading && !!currentUser && doneCount === articles.length
-  const progressColor = active === 'all' ? '#c9a227' : TIP_CATEGORIES[active].color
+  const progressColor = active === 'all' ? '#e6a817' : TIP_CATEGORIES[active].color
   const quizHref    = active === 'all' ? '/tips/quiz/final' : `/tips/quiz/${active}`
   const quizCta     = active === 'all'
     ? (lang === 'fr' ? '🏆 Passer l\'Examen Final' : '🏆 Take the Final Exam')
@@ -43,9 +43,9 @@ export default function TipsPage() {
       {/* ── HERO ─────────────────────────────────────────────────────── */}
       <div className="relative px-4 pt-10 pb-8 text-center overflow-hidden">
         <div className="absolute inset-0 pointer-events-none"
-          style={{ background: 'radial-gradient(ellipse 80% 60% at 50% 0%, #1a4731 0%, transparent 70%)' }} />
+          style={{ background: 'radial-gradient(ellipse 80% 60% at 50% 0%, var(--glow-b) 0%, transparent 70%)' }} />
         <div className="absolute inset-0 pointer-events-none opacity-[0.07]"
-          style={{ backgroundImage: 'radial-gradient(circle, #c9a227 1.5px, transparent 1.5px)', backgroundSize: '36px 36px' }} />
+          style={{ backgroundImage: 'radial-gradient(circle, #e6a817 1.5px, transparent 1.5px)', backgroundSize: '36px 36px' }} />
 
         <p className="font-body text-xs tracking-[0.35em] uppercase text-pool-chalk-dim relative">Thonara League</p>
         <h1 className="font-heading text-[3.5rem] leading-none tracking-widest text-pool-chalk relative mt-1">TOP TIPS</h1>
@@ -67,9 +67,9 @@ export default function TipsPage() {
             onClick={() => setActive('all')}
             className="shrink-0 px-3 py-1.5 rounded-full font-body text-xs tracking-wide border transition-all active:scale-95"
             style={{
-              borderColor: active === 'all' ? '#c9a227' : 'rgb(var(--pool-border))',
-              background:  active === 'all' ? '#c9a22722' : 'transparent',
-              color:       active === 'all' ? '#c9a227' : 'rgb(var(--pool-chalk-dim))',
+              borderColor: active === 'all' ? '#e6a817' : 'rgb(var(--pool-border))',
+              background:  active === 'all' ? '#e6a81722' : 'transparent',
+              color:       active === 'all' ? 'rgb(var(--pool-gold))' : 'rgb(var(--pool-chalk-dim))',
             }}
           >
             {lang === 'fr' ? 'Tous' : 'All'} ({TIP_ARTICLES.length})

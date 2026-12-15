@@ -27,7 +27,7 @@ function CoinFace({
         border: `5px solid ${style.color}`,
         boxShadow: `0 0 40px ${style.color}55, inset 0 0 20px rgba(0,0,0,0.5)`,
         overflow: 'hidden',
-        background: '#0a1a0e',
+        background: 'rgb(var(--pool-bg))',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -121,12 +121,12 @@ function CoinFlipper() {
         <div className={`flex-1 text-center transition-all duration-700 ${
           phase === 'done' && winner !== 'p1' ? 'opacity-20' : 'opacity-100'
         }`}>
-          <p className="font-heading text-xl tracking-widest leading-tight" style={{ color: p1Style.color }}>
+          <p className="font-heading text-xl tracking-widest leading-tight" style={{ color: p1Style.text }}>
             {p1Style.label.toUpperCase()}
           </p>
           {phase === 'done' && winner === 'p1' && (
             <p className="font-heading text-xs tracking-widest mt-2 animate-fade-in"
-              style={{ color: p1Style.color }}>
+              style={{ color: p1Style.text }}>
               BREAKS!
             </p>
           )}
@@ -155,12 +155,12 @@ function CoinFlipper() {
         <div className={`flex-1 text-center transition-all duration-700 ${
           phase === 'done' && winner !== 'p2' ? 'opacity-20' : 'opacity-100'
         }`}>
-          <p className="font-heading text-xl tracking-widest leading-tight" style={{ color: p2Style.color }}>
+          <p className="font-heading text-xl tracking-widest leading-tight" style={{ color: p2Style.text }}>
             {p2Style.label.toUpperCase()}
           </p>
           {phase === 'done' && winner === 'p2' && (
             <p className="font-heading text-xs tracking-widest mt-2 animate-fade-in"
-              style={{ color: p2Style.color }}>
+              style={{ color: p2Style.text }}>
               BREAKS!
             </p>
           )}
@@ -193,7 +193,7 @@ function CoinFlipper() {
               style={{ borderColor: winnerStyle.color, background: `${winnerStyle.color}12` }}
             >
               <p className="font-body text-[10px] tracking-[0.3em] uppercase text-pool-chalk-dim mb-1">Winner</p>
-              <p className="font-heading text-4xl tracking-widest" style={{ color: winnerStyle.color }}>
+              <p className="font-heading text-4xl tracking-widest" style={{ color: winnerStyle.text }}>
                 {winnerStyle.label.toUpperCase()}
               </p>
               <p className="font-heading text-lg tracking-[0.2em] text-pool-chalk mt-1">TAKES THE BREAK</p>

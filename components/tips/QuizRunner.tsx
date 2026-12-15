@@ -87,7 +87,7 @@ export default function QuizRunner({ questions, accentColor, onComplete }: Props
         <button
           onClick={next}
           className="mt-4 w-full font-heading text-sm tracking-widest uppercase rounded-xl px-4 py-3 transition-all active:scale-[0.99]"
-          style={{ background: accentColor, color: '#06150a' }}
+          style={{ background: accentColor, color: '#111418' }}
         >
           {isLast ? 'See Results' : 'Next Question ›'}
         </button>

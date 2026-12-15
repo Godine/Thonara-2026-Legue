@@ -34,7 +34,7 @@ export default function ArticleCompletion({ slug, category }: { slug: string; ca
                 {has && (
                   <span
                     className="absolute -bottom-1 -right-1 flex items-center justify-center w-3.5 h-3.5 rounded-full text-[8px] leading-none"
-                    style={{ background: '#22c55e', color: '#06150a' }}
+                    style={{ background: '#22c55e', color: '#111418' }}
                   >
                     ✓
                   </span>
@@ -84,7 +84,7 @@ export default function ArticleCompletion({ slug, category }: { slug: string; ca
         <Link
           href="/tips/quiz/final"
           className="card-hover flex items-center justify-between gap-3 rounded-2xl border p-4 active:scale-[0.99]"
-          style={{ borderColor: '#c9a22740', background: '#c9a22710' }}
+          style={{ borderColor: '#e6a81740', background: '#e6a81710' }}
         >
           <div>
             <p className="font-heading text-sm tracking-widest text-pool-gold">

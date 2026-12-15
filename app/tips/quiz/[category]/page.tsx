@@ -85,7 +85,7 @@ export default function CategoryQuizPage({ params }: { params: { category: strin
           <Link
             href="/tips"
             className="inline-block font-heading text-sm tracking-widest uppercase rounded-xl px-5 py-2.5"
-            style={{ background: cat.color, color: '#06150a' }}
+            style={{ background: cat.color, color: '#111418' }}
           >
             Read Articles
           </Link>

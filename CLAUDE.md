@@ -13,7 +13,7 @@ Always develop on this branch, push when done.
 - **Framework:** Next.js 14.2.35, App Router, TypeScript
 - **Database:** Supabase (no auth / RLS disabled), Realtime subscriptions via `postgres_changes`
 - **Charts:** Recharts (`LineChart`, `BarChart` layout=vertical, `Cell`, `ResponsiveContainer`)
-- **Fonts:** Bebas Neue (`font-heading`), DM Sans (`font-body`)
+- **Fonts:** Outfit (both `font-heading` and `font-body`)
 - **CSS:** Tailwind with custom `pool-*` colour tokens (see `tailwind.config.ts`)
 - **PWA:** `app/manifest.ts`, `app/icon.tsx` (512px), `app/apple-icon.tsx` (180px)
 
@@ -133,22 +133,15 @@ Static rules page.
 
 ---
 
-## Tailwind colour tokens
-```
-pool-bg:          #060d08   (page background)
-pool-surface:     #0e1e12   (cards)
-pool-felt:        #1a4731   (pool table green)
-pool-felt-light:  #246340
-pool-border:      #1f3525
-pool-gold:        #c9a227
-pool-gold-light:  #e8c547
-pool-chalk:       #f0ede6   (primary text)
-pool-chalk-dim:   #7a786f   (secondary text)
-pool-red:         #ef4444
-pool-green-bright:#22c55e
-```
+## Theme — "Frosted gold" (`app/globals.css`)
+Light and dark themes via CSS variables; `.light` on `<html>` switches. Default follows the phone's setting until the user picks one in the menu (`thonara_theme` in localStorage).
+- `pool-surface` is translucent (`--pool-surface-a`) and every `bg-pool-surface` element gets a backdrop blur, so cards read as frosted glass; cards with `border-pool-border` get a glass edge and soft shadow.
+- `pool-gold` is the text-safe gold (deep amber in light, bright in dark); `pool-gold-light` and `.chip-gold` are the bright #F4C14D fill.
+- `var(--ink)` / `var(--ink-text)`: primary buttons (black in light, off-white in dark). `var(--solid)`: opaque button fill (Miss/Fluke).
+- Player colours: use `PLAYER_STYLES[u].text` for text (theme-aware CSS var) and `.color` (hex) for borders, glows, charts and hex-alpha concatenation.
+- Page background: blue-to-gold gradient + two glows on `body::before` (fixed). Felt green stays only in pool-table drawings.
 
-CSS utilities in `globals.css`: `.gold-shimmer`, `.felt-bg`, `.pool-rail`, `.shot-btn`, `.glow-gold/green/red`, `.card-hover`, `.nav-glass`
+CSS utilities in `globals.css`: `.chip-gold`, `.gold-shimmer`, `.felt-bg`, `.pool-rail`, `.shot-btn`, `.glow-gold/green/red`, `.card-hover`, `.nav-glass`
 
 ---
 

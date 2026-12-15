@@ -4,31 +4,62 @@
 
 /* Theme tokens — each stored as an "R G B" triplet so Tailwind's
    rgb(var(--x) / <alpha-value>) pattern can apply opacity modifiers
-   (e.g. bg-pool-gold/10). Toggle with the .light class on <html>. */
+   (e.g. bg-pool-gold/10). Toggle with the .light class on <html>.
+   Frosted gold: --pool-surface is translucent (scaled by --pool-surface-a) and
+   blurred, so every bg-pool-surface card reads as frosted glass. --pool-gold is
+   the text-safe gold; --pool-gold-light is the bright fill for chips. */
 :root {
-  --pool-bg: 6 13 8;
-  --pool-surface: 14 30 18;
+  --pool-bg: 13 15 17;
+  --pool-surface: 255 255 255;
+  --pool-surface-a: 0.07;
   --pool-felt: 26 71 49;
   --pool-felt-light: 36 99 64;
-  --pool-border: 31 53 37;
-  --pool-gold: 201 162 39;
-  --pool-gold-light: 232 197 71;
-  --pool-chalk: 240 237 230;
-  --pool-chalk-dim: 122 120 111;
-  --pool-red: 239 68 68;
-  --pool-green-bright: 34 197 94;
-  --pool-dot: 13 26 15;
-  --pool-track: 19 32 26;
+  --pool-border: 46 51 58;
+  --pool-gold: 244 193 77;
+  --pool-gold-light: 255 214 120;
+  --pool-chalk: 241 238 230;
+  --pool-chalk-dim: 171 168 159;
+  --pool-red: 255 122 112;
+  --pool-green-bright: 110 214 140;
+  --pool-dot: 255 255 255;
+  --pool-track: 40 45 51;
+  --glass-edge: rgba(255, 255, 255, 0.10);
+  --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --page-gradient: linear-gradient(165deg, #12171c 0%, #0d0f11 50%, #1e1808 100%);
+  --glow-a: rgba(84, 120, 160, 0.30);
+  --glow-b: rgba(214, 160, 40, 0.24);
+  --ink: #f1eee6;
+  --ink-text: #111418;
+  --solid: #23272c;
+  --player-adib: 245 197 24;
+  --player-ahmed: 96 165 250;
+  --player-godine: 248 113 113;
 }
 
 :root.light {
-  --pool-bg: 244 241 234;
+  --pool-bg: 236 240 244;
   --pool-surface: 255 255 255;
-  --pool-border: 226 222 211;
-  --pool-chalk: 27 36 32;
-  --pool-chalk-dim: 122 120 111;
-  --pool-dot: 221 217 207;
-  --pool-track: 236 232 222;
+  --pool-surface-a: 0.58;
+  --pool-border: 218 223 230;
+  --pool-gold: 150 104 0;
+  --pool-gold-light: 244 193 77;
+  --pool-chalk: 17 20 24;
+  --pool-chalk-dim: 85 91 99;
+  --pool-red: 194 57 47;
+  --pool-green-bright: 30 138 76;
+  --pool-dot: 17 20 24;
+  --pool-track: 226 231 237;
+  --glass-edge: rgba(255, 255, 255, 0.85);
+  --glass-shadow: 0 10px 30px rgba(60, 72, 90, 0.10);
+  --page-gradient: linear-gradient(165deg, #dce6f1 0%, #eef0f0 48%, #f4e7c6 100%);
+  --glow-a: rgba(150, 185, 225, 0.50);
+  --glow-b: rgba(242, 196, 92, 0.40);
+  --ink: #111418;
+  --ink-text: #ffffff;
+  --solid: #ffffff;
+  --player-adib: 150 112 0;
+  --player-ahmed: 37 99 217;
+  --player-godine: 205 50 62;
 }
 
 * {
@@ -38,13 +69,43 @@
 body {
   background-color: rgb(var(--pool-bg));
   color: rgb(var(--pool-chalk));
-  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  font-family: var(--font-outfit), system-ui, sans-serif;
   min-height: 100dvh;
   overscroll-behavior: none;
-  /* Subtle dot-grain texture over the background */
-  background-image: radial-gradient(circle, rgb(var(--pool-dot)) 1px, transparent 1px);
-  background-size: 24px 24px;
   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Soft blue-to-gold wash with two glows, fixed behind everything (iOS ignores
+   background-attachment: fixed, so it lives on a fixed pseudo-element). */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(420px 420px at -10% 22%, var(--glow-a), transparent 70%),
+    radial-gradient(380px 380px at 110% 62%, var(--glow-b), transparent 70%),
+    var(--page-gradient);
+}
+
+/* Frosted glass: every surface card blurs what is behind it */
+[class*="bg-pool-surface"] {
+  -webkit-backdrop-filter: blur(22px) saturate(1.2);
+  backdrop-filter: blur(22px) saturate(1.2);
+}
+[class*="bg-pool-surface"][class*="border-pool-border"] {
+  border-color: var(--glass-edge);
+}
+[class*="bg-pool-surface"][class*="rounded-2xl"],
+[class*="bg-pool-surface"][class*="rounded-3xl"] {
+  box-shadow: var(--glass-shadow);
+}
+
+/* Bright gold chip, as on the mockups: dark ink on #F4C14D in both themes */
+.chip-gold {
+  background: #f4c14d;
+  color: #2e2200;
 }
 
 /* Scrollbar */
@@ -54,7 +115,7 @@ body {
 
 /* Gold shimmer text */
 .gold-shimmer {
-  background: linear-gradient(90deg, #c9a227 0%, #f5d060 35%, #c9a227 55%, #e8c547 80%, #c9a227 100%);
+  background: linear-gradient(90deg, rgb(var(--pool-gold)) 0%, #f4c14d 35%, rgb(var(--pool-gold)) 55%, #e6a817 80%, rgb(var(--pool-gold)) 100%);
   background-size: 250% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -88,7 +149,7 @@ body {
 .shot-btn:active { transform: scale(0.96); }
 
 /* Glow utilities */
-.glow-gold  { box-shadow: 0 0 24px rgba(201,162,39,0.35); }
+.glow-gold  { box-shadow: 0 0 24px rgba(230,168,23,0.35); }
 .glow-green { box-shadow: 0 0 24px rgba(34,197,94,0.35); }
 .glow-red   { box-shadow: 0 0 24px rgba(239,68,68,0.35); }
 
@@ -98,12 +159,13 @@ body {
 }
 .card-hover:hover {
   transform: translateY(-1px);
-  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  box-shadow: var(--glass-shadow);
 }
 
 /* Navbar glass border */
 .nav-glass {
-  background: linear-gradient(180deg, rgb(var(--pool-bg) / 0.97) 0%, rgb(var(--pool-surface) / 0.95) 100%);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgb(var(--pool-bg) / 0.55);
+  border-bottom: 1px solid var(--glass-edge);
+  backdrop-filter: blur(22px) saturate(1.2);
+  -webkit-backdrop-filter: blur(22px) saturate(1.2);
 }

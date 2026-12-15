@@ -435,11 +435,11 @@ export default function StatsClient({ games: _games, shots }: { games: RawGame[]
   const podiumRank = [2, 1, 3] as const
 
   const chartTooltipStyle = {
-    contentStyle: { background: '#1a2018', border: '1px solid #2e3a2b', borderRadius: 8, fontFamily: 'Inter', fontSize: 12 },
-    labelStyle:   { color: '#c8c4b5', marginBottom: 4 },
-    itemStyle:    { color: '#c8c4b5' },
+    contentStyle: { background: 'rgb(var(--pool-bg))', border: '1px solid rgb(var(--pool-border))', borderRadius: 8, fontFamily: 'Inter', fontSize: 12 },
+    labelStyle:   { color: 'rgb(var(--pool-chalk))', marginBottom: 4 },
+    itemStyle:    { color: 'rgb(var(--pool-chalk))' },
   }
-  const chartAxisProps = { fill: '#7a786f', fontSize: 10, fontFamily: 'Inter' }
+  const chartAxisProps = { fill: '#8a8f96', fontSize: 10, fontFamily: 'Inter' }
 
   // ── Render ───────────────────────────────────────────────────────────────
   return (
@@ -462,7 +462,7 @@ export default function StatsClient({ games: _games, shots }: { games: RawGame[]
             const rank = podiumRank[i]
             const style = PLAYER_STYLES[p.username]
             const podiumH   = rank === 1 ? 72 : rank === 2 ? 52 : 38
-            const rankColor = rank === 1 ? '#c9a227' : rank === 2 ? '#8a8a8a' : '#8b5c2a'
+            const rankColor = rank === 1 ? '#e6a817' : rank === 2 ? '#8a8a8a' : '#8b5c2a'
             const avatarSz  = rank === 1 ? 60 : 48
             return (
               <div key={p.username} className="flex flex-col items-center flex-1">
@@ -470,14 +470,14 @@ export default function StatsClient({ games: _games, shots }: { games: RawGame[]
                 <div style={{ filter: `drop-shadow(0 0 10px ${style.color}55)` }}>
                   <PlayerAvatar username={p.username} size={avatarSz} />
                 </div>
-                <p className="font-heading text-xs tracking-widest mt-2" style={{ color: style.color }}>
+                <p className="font-heading text-xs tracking-widest mt-2" style={{ color: style.text }}>
                   {style.label.toUpperCase()}
                 </p>
                 <p className={`font-heading ${rank === 1 ? 'text-4xl' : 'text-3xl'} text-pool-chalk leading-none mt-0.5`}>
                   {p.wins}
                 </p>
                 <p className="font-body text-xs text-pool-chalk-dim">wins</p>
-                <p className="font-body text-xs mt-0.5" style={{ color: style.color }}>
+                <p className="font-body text-xs mt-0.5" style={{ color: style.text }}>
                   {eloRatings[p.username]} ELO
                 </p>
                 {currentStreaks[p.username] > 1 && (
@@ -534,7 +534,7 @@ export default function StatsClient({ games: _games, shots }: { games: RawGame[]
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-2">
                         <PlayerAvatar username={u} size={28} />
-                        <span className="font-heading text-sm tracking-wider" style={{ color: style.color }}>
+                        <span className="font-heading text-sm tracking-wider" style={{ color: style.text }}>
                           {style.label.toUpperCase()}
                         </span>
                         {i === 0 && <span className="text-xs">👑</span>}
@@ -585,7 +585,7 @@ export default function StatsClient({ games: _games, shots }: { games: RawGame[]
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-2">
                     <PlayerAvatar username={u} size={32} />
-                    <span className="font-heading text-sm" style={{ color: uStyle.color }}>{uStyle.label}</span>
+                    <span className="font-heading text-sm" style={{ color: uStyle.text }}>{uStyle.label}</span>
                   </div>
                   <div className="text-center">
                     <p className="font-heading text-2xl text-pool-chalk">{uWins}–{vWins}</p>
@@ -594,7 +594,7 @@ export default function StatsClient({ games: _games, shots }: { games: RawGame[]
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="font-heading text-sm" style={{ color: vStyle.color }}>{vStyle.label}</span>
+                    <span className="font-heading text-sm" style={{ color: vStyle.text }}>{vStyle.label}</span>
                     <PlayerAvatar username={v} size={32} />
                   </div>
                 </div>
@@ -660,7 +660,7 @@ export default function StatsClient({ games: _games, shots }: { games: RawGame[]
                 const delta = eloRatings[u] - 1200
                 return (
                   <div key={u} className="text-center">
-                    <p className="font-heading text-2xl" style={{ color: style.color }}>{eloRatings[u]}</p>
+                    <p className="font-heading text-2xl" style={{ color: style.text }}>{eloRatings[u]}</p>
                     <p className="font-body text-xs text-pool-chalk-dim">{style.label}</p>
                     <p className={`font-body text-xs mt-0.5 ${delta >= 0 ? 'text-pool-green-bright' : 'text-pool-red'}`}>
                       {delta >= 0 ? '+' : ''}{delta}
@@ -802,7 +802,7 @@ export default function StatsClient({ games: _games, shots }: { games: RawGame[]
                   <div key={u}>
                     <div className="flex items-center gap-2 mb-1.5">
                       <PlayerAvatar username={u} size={22} />
-                      <span className="font-heading text-xs tracking-wider" style={{ color: style.color }}>
+                      <span className="font-heading text-xs tracking-wider" style={{ color: style.text }}>
                         {style.label.toUpperCase()}
                       </span>
                       <span className="ml-auto font-body text-xs text-pool-chalk-dim flex items-center gap-1.5">
@@ -843,7 +843,7 @@ export default function StatsClient({ games: _games, shots }: { games: RawGame[]
                   <PlayerAvatar username={u} size={28} />
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between mb-1">
-                      <span className="font-heading text-xs tracking-wider" style={{ color: style.color }}>{style.label.toUpperCase()}</span>
+                      <span className="font-heading text-xs tracking-wider" style={{ color: style.text }}>{style.label.toUpperCase()}</span>
                       <span className="font-body text-xs text-pool-chalk-dim">{ba.wonAfterBreak}W / {ba.broke} breaks</span>
                     </div>
                     <div className="h-1.5 bg-pool-border rounded-full overflow-hidden">
@@ -873,7 +873,7 @@ export default function StatsClient({ games: _games, shots }: { games: RawGame[]
                 <div key={u}>
                   <div className="flex items-center gap-2 mb-2">
                     <PlayerAvatar username={u} size={22} />
-                    <span className="font-heading text-xs tracking-wider" style={{ color: style.color }}>{style.label.toUpperCase()}</span>
+                    <span className="font-heading text-xs tracking-wider" style={{ color: style.text }}>{style.label.toUpperCase()}</span>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <div className="bg-pool-bg rounded-xl p-3 border border-pool-border">
@@ -914,7 +914,7 @@ export default function StatsClient({ games: _games, shots }: { games: RawGame[]
                   <div key={u} className="text-center px-3">
                     <div className="flex justify-center mb-1"><PlayerAvatar username={u} size={32} /></div>
                     <p className="font-heading text-2xl text-pool-chalk">{avg}</p>
-                    <p className="font-body text-[10px]" style={{ color: style.color }}>{style.label}</p>
+                    <p className="font-body text-[10px]" style={{ color: style.text }}>{style.label}</p>
                     <p className="font-body text-[10px] text-pool-chalk-dim">{md.count} wins</p>
                   </div>
                 )
@@ -971,7 +971,7 @@ function RecordCard({ icon, label, username, value, sub }: {
     <div className="bg-pool-surface rounded-xl border p-3" style={{ borderColor: `${style.color}33` }}>
       <div className="flex items-start justify-between mb-2">
         <span className="text-xl">{icon}</span>
-        <span className="font-heading text-xs tracking-wider" style={{ color: style.color }}>
+        <span className="font-heading text-xs tracking-wider" style={{ color: style.text }}>
           {style.label.toUpperCase()}
         </span>
       </div>

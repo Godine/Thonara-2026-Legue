@@ -210,9 +210,9 @@ export default function SessionPage() {
         {/* ── Hero ── */}
         <div className="relative px-4 pt-8 pb-6 text-center overflow-hidden">
           <div className="absolute inset-0 pointer-events-none"
-            style={{ background: 'radial-gradient(ellipse 90% 70% at 50% 0%, #1a4731 0%, transparent 70%)' }} />
+            style={{ background: 'radial-gradient(ellipse 90% 70% at 50% 0%, var(--glow-b) 0%, transparent 70%)' }} />
           <div className="absolute inset-0 pointer-events-none opacity-[0.05]"
-            style={{ backgroundImage: 'radial-gradient(circle, #c9a227 1.5px, transparent 1.5px)', backgroundSize: '32px 32px' }} />
+            style={{ backgroundImage: 'radial-gradient(circle, #e6a817 1.5px, transparent 1.5px)', backgroundSize: '32px 32px' }} />
 
           <div className="relative flex items-center justify-between mb-4">
             <Link href="/" className="text-pool-chalk-dim text-sm font-body hover:text-pool-gold transition-colors">← Home</Link>
@@ -228,7 +228,7 @@ export default function SessionPage() {
             </p>
             <h1
               className="font-heading text-[5.5rem] leading-none tracking-widest text-pool-chalk"
-              style={{ textShadow: '0 0 60px #1a4731, 0 0 20px #1a4731' }}
+              style={{ textShadow: '0 0 40px var(--glow-b)' }}
             >
               TONIGHT
             </h1>
@@ -276,7 +276,7 @@ export default function SessionPage() {
                     <div className="flex-1 min-w-0">
                       <p
                         className="font-heading text-2xl tracking-widest leading-none"
-                        style={{ color: predStyle?.color, textShadow: `0 0 20px ${predStyle?.color}60` }}
+                        style={{ color: predStyle?.text, textShadow: `0 0 20px ${predStyle?.color}60` }}
                       >
                         {pred.displayName.toUpperCase()}
                       </p>
@@ -309,7 +309,7 @@ export default function SessionPage() {
                           <PlayerBall number={style.number} color={style.color} size={32} />
                         </div>
                       )}
-                      <p className="font-heading text-base tracking-wide w-16 shrink-0" style={{ color: style?.color }}>
+                      <p className="font-heading text-base tracking-wide w-16 shrink-0" style={{ color: style?.text }}>
                         {s.display_name.toUpperCase()}
                       </p>
                       <div className="flex gap-1 flex-1 justify-center">
@@ -317,13 +317,13 @@ export default function SessionPage() {
                           <span
                             key={j}
                             className="text-[11px] leading-none"
-                            style={{ color: win ? (style?.color ?? '#22c55e') : '#2e3a2b' }}
+                            style={{ color: win ? (style?.text ?? '#22c55e') : 'rgb(var(--pool-chalk-dim))' }}
                           >●</span>
                         ))}
                         {form.length === 0 && <span className="text-[10px] text-pool-chalk-dim/40">no games yet</span>}
                       </div>
                       <div className="text-right shrink-0">
-                        <span className="font-heading text-2xl leading-none" style={{ color: style?.color }}>{s.wins}</span>
+                        <span className="font-heading text-2xl leading-none" style={{ color: style?.text }}>{s.wins}</span>
                         <span className="font-body text-[10px] text-pool-chalk-dim ml-1">W</span>
                         {streak >= 2 && <p className="font-body text-[10px] text-pool-gold leading-none mt-0.5">🔥 {streak}</p>}
                       </div>
@@ -419,27 +419,23 @@ export default function SessionPage() {
           <button
             onClick={() => setShowPreview(false)}
             className="relative overflow-hidden rounded-3xl transition-all duration-150 active:scale-[0.97] mt-auto"
-            style={{ boxShadow: '0 0 48px #c9a22728, 0 0 120px #c9a22710' }}
+            style={{ background: 'var(--ink)', boxShadow: '0 10px 24px rgba(17,20,24,0.25)' }}
           >
-            <div className="absolute inset-0" style={{ background: 'linear-gradient(155deg, #1f5c38 0%, #0e2a1a 55%, #0d1f10 100%)' }} />
-            <div className="absolute inset-0 opacity-[0.05]" style={{ backgroundImage: 'radial-gradient(circle, #f0ede6 1px, transparent 1px)', backgroundSize: '18px 18px' }} />
-            <div className="absolute inset-0" style={{ background: 'linear-gradient(110deg, transparent 25%, #c9a2270a 50%, transparent 75%)' }} />
-            <div className="absolute inset-0 rounded-3xl" style={{ boxShadow: 'inset 0 0 0 1.5px #c9a22745' }} />
             <div className="relative flex items-center justify-between px-7 py-6">
               <div>
-                <p className="font-body text-[10px] tracking-[0.4em] uppercase mb-1.5 leading-none" style={{ color: '#c9a22780' }}>
+                <p className="font-body text-[10px] tracking-[0.4em] uppercase mb-1.5 leading-none" style={{ color: 'var(--ink-text)', opacity: 0.6 }}>
                   {session.games.length} games · let&apos;s go
                 </p>
                 <p
-                  className="font-heading text-[2.4rem] leading-none tracking-wider"
-                  style={{ color: '#e8c547', textShadow: '0 0 28px #c9a22780, 0 2px 0 #7a6000' }}
+                  className="font-heading text-[2.2rem] leading-none tracking-wide font-medium"
+                  style={{ color: 'var(--ink-text)' }}
                 >
                   LET&apos;S PLAY
                 </p>
               </div>
               <div
                 className="shrink-0 text-[3rem] leading-none ml-4"
-                style={{ filter: 'drop-shadow(0 0 14px #c9a22790) drop-shadow(0 0 3px #000)' }}
+                style={{ filter: 'drop-shadow(0 0 14px #e6a81790) drop-shadow(0 0 3px #000)' }}
               >
                 🎱
               </div>
@@ -524,13 +520,13 @@ export default function SessionPage() {
                 <span className="font-heading text-sm text-pool-chalk-dim w-5">{game.game_number}</span>
                 <div className="flex items-center gap-2 flex-1">
                   {p1Style && <PlayerBall number={p1Style.number} color={p1Style.color} size={22} />}
-                  <span className="font-heading text-sm tracking-wide" style={{ color: p1Style?.color }}>
+                  <span className="font-heading text-sm tracking-wide" style={{ color: p1Style?.text }}>
                     {game.player1.display_name.toUpperCase()}
                   </span>
                 </div>
                 <span className="font-body text-xs text-pool-chalk-dim">vs</span>
                 <div className="flex items-center gap-2 flex-1 justify-end">
-                  <span className="font-heading text-sm tracking-wide" style={{ color: p2Style?.color }}>
+                  <span className="font-heading text-sm tracking-wide" style={{ color: p2Style?.text }}>
                     {game.player2.display_name.toUpperCase()}
                   </span>
                   {p2Style && <PlayerBall number={p2Style.number} color={p2Style.color} size={22} />}
@@ -695,7 +691,7 @@ export default function SessionPage() {
               <div className="text-4xl">🏆</div>
               <div className="flex-1">
                 <p className="font-body text-xs tracking-widest uppercase text-pool-chalk-dim mb-0.5">Session MVP</p>
-                <p className="font-heading text-2xl tracking-wide" style={{ color: mvpStyle?.color }}>
+                <p className="font-heading text-2xl tracking-wide" style={{ color: mvpStyle?.text }}>
                   {mvp.player.display_name.toUpperCase()}
                 </p>
                 <p className="font-body text-xs text-pool-chalk-dim mt-0.5">

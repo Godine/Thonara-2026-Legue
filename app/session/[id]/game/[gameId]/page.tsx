@@ -183,7 +183,7 @@ export default function GamePage() {
         if (careerPrev < threshold && careerNow >= threshold) {
           newToasts.push({
             id: `${Date.now()}-career-${threshold}`,
-            playerColor: shooterStyle?.color ?? '#c9a227',
+            playerColor: shooterStyle?.color ?? '#e6a817',
             emoji: threshold >= 500 ? '👑' : threshold >= 200 ? '🤩' : '💯',
             headline: shooter.display_name.toUpperCase(),
             message: `${threshold} career pots!`,
@@ -204,7 +204,7 @@ export default function GamePage() {
       if (streakNow === 3 || streakNow === 5 || streakNow === 7) {
         newToasts.push({
           id: `${Date.now()}-streak-${streakNow}`,
-          playerColor: shooterStyle?.color ?? '#c9a227',
+          playerColor: shooterStyle?.color ?? '#e6a817',
           emoji: streakNow >= 5 ? '🔥🔥' : '🔥',
           headline: shooter.display_name.toUpperCase(),
           message: `${streakNow} in a row!`,
@@ -673,9 +673,9 @@ export default function GamePage() {
           ← G{game.game_number}
         </Link>
         <h1 className="font-heading text-sm tracking-wider leading-none flex-1 text-center">
-          <span style={{ color: p1Style?.color }}>{p1.display_name.toUpperCase()}</span>
+          <span style={{ color: p1Style?.text }}>{p1.display_name.toUpperCase()}</span>
           <span className="text-pool-chalk-dim"> vs </span>
-          <span style={{ color: p2Style?.color }}>{p2.display_name.toUpperCase()}</span>
+          <span style={{ color: p2Style?.text }}>{p2.display_name.toUpperCase()}</span>
         </h1>
         <div className="shrink-0 text-right min-w-[56px]">
           {game.is_complete ? (
@@ -718,7 +718,7 @@ export default function GamePage() {
               } ${canToggle ? 'cursor-pointer active:scale-[0.98]' : ''}`}
               style={
                 isWinner
-                  ? { borderColor: '#c9a22780' }
+                  ? { borderColor: '#e6a81780' }
                   : isActiveTurn
                   ? {
                       borderColor: style?.color,
@@ -733,17 +733,14 @@ export default function GamePage() {
                 <div className="flex items-center gap-1.5 min-w-0">
                   {style && <PlayerBall number={style.number} color={isActiveTurn ? style.color : (style?.color + '60')} size={22} />}
                   <div className="min-w-0">
-                    <p className="font-heading text-sm tracking-wide leading-none truncate" style={{ color: isActiveTurn ? style?.color : (style?.color + '70') }}>
+                    <p className="font-heading text-sm tracking-wide leading-none truncate" style={{ color: isActiveTurn ? style?.text : (style?.color + '70') }}>
                       {player.display_name.toUpperCase()}
                       {isActiveTurn && <span className="ml-1 text-[10px]">▶</span>}
                       {isWinner && <span className="ml-1">🏆</span>}
                     </p>
                     {isActiveTurn && foulAdvantage && !manualActivePlayer && (
-                      <span
-                        className="inline-block mt-1 font-heading text-[9px] tracking-widest px-1.5 py-0.5 rounded-full border leading-none"
-                        style={{ color: style?.color, borderColor: `${style?.color}60`, background: `${style?.color}18` }}
-                      >
-                        {rules.foulAward === 'ball-in-hand' ? '✋ BALL IN HAND' : '2 SHOTS'}
+                      <span className="chip-gold inline-block mt-1 font-heading text-[10px] font-semibold tracking-wide px-2 py-0.5 rounded-lg leading-none">
+                        {rules.foulAward === 'ball-in-hand' ? 'Ball in hand' : '2 shots'}
                       </span>
                     )}
                     <p className="font-body text-[10px] text-pool-chalk-dim mt-0.5 leading-none">
@@ -765,7 +762,7 @@ export default function GamePage() {
                 {showOdds && (
                   <div className="flex items-center gap-1">
                     <button onClick={e => { e.stopPropagation(); setShowOddsInfo(true) }} className="font-body text-[10px] text-pool-chalk-dim/40 hover:text-pool-chalk-dim transition-colors leading-none">ⓘ</button>
-                    <span className="font-heading text-xs leading-none" style={{ color: style?.color }}>{oddsVal}% win</span>
+                    <span className="font-heading text-xs leading-none" style={{ color: style?.text }}>{oddsVal}% win</span>
                   </div>
                 )}
               </div>
@@ -786,7 +783,7 @@ export default function GamePage() {
             style={{ borderColor: `${streakStyle?.color}40`, background: `${streakStyle?.color}12` }}
           >
             <span className="text-sm leading-none">{flames}</span>
-            <span className="font-heading text-sm tracking-widest" style={{ color: streakStyle?.color }}>
+            <span className="font-heading text-sm tracking-widest" style={{ color: streakStyle?.text }}>
               {streakPlayer.display_name.toUpperCase()} — {activePlayerStreak} IN A ROW
             </span>
           </div>
@@ -1052,31 +1049,34 @@ export default function GamePage() {
                   onPointerLeave={handlePotPressCancel}
                   onPointerCancel={handlePotPressCancel}
                   disabled={saving}
-                  className="shot-btn py-5 rounded-xl border font-heading text-xl tracking-wider flex flex-col items-center justify-center gap-0.5 transition-all disabled:opacity-50 select-none bg-pool-green-bright/20 border-pool-green-bright/50 text-pool-green-bright hover:bg-pool-green-bright/30 active:bg-pool-green-bright/40"
+                  className="shot-btn py-5 rounded-[28px] font-heading text-xl tracking-wide font-medium flex flex-col items-center justify-center gap-0.5 transition-all disabled:opacity-50 select-none"
+                  style={{ background: 'var(--ink)', color: 'var(--ink-text)' }}
                 >
-                  <span className="text-2xl leading-none">●</span>
-                  <span>POT</span>
-                  <span className="text-[9px] text-pool-chalk-dim/50 font-body normal-case tracking-normal leading-none mt-0.5">hold: multi</span>
+                  <span>Pot</span>
+                  <span className="text-[11px] font-light opacity-75 font-body leading-none mt-0.5">hold for multi</span>
                 </button>
 
                 {/* MISS — top right */}
                 <button
                   onClick={() => recordShot(effectiveActivePlayerId, 'miss')}
                   disabled={saving}
-                  className="shot-btn py-5 rounded-xl border font-heading text-xl tracking-wider flex flex-col items-center justify-center gap-0.5 transition-all disabled:opacity-50 bg-pool-surface border-pool-border text-pool-chalk-dim hover:bg-pool-border active:bg-pool-border"
+                  className="shot-btn py-5 rounded-[28px] font-heading text-xl tracking-wide font-medium flex flex-col items-center justify-center gap-0.5 transition-all disabled:opacity-50 text-pool-chalk"
+                  style={{ background: 'var(--solid)' }}
                 >
-                  <span className="text-2xl leading-none">✕</span>
-                  <span>MISS</span>
+                  <span>Miss</span>
                 </button>
 
                 {/* LUCKY — bottom left */}
                 <button
                   onClick={() => recordShot(effectiveActivePlayerId, 'lucky')}
                   disabled={saving}
-                  className="shot-btn py-5 rounded-xl border font-heading text-xl tracking-wider flex flex-col items-center justify-center gap-0.5 transition-all disabled:opacity-50 bg-pool-gold/15 border-pool-gold/50 text-pool-gold hover:bg-pool-gold/25 active:bg-pool-gold/35"
+                  className="shot-btn py-5 rounded-[28px] font-heading text-xl tracking-wide font-medium flex flex-col items-center justify-center gap-0.5 transition-all disabled:opacity-50 text-pool-chalk"
+                  style={{ background: 'var(--solid)' }}
                 >
-                  <span className="text-2xl leading-none">★</span>
-                  <span>LUCKY</span>
+                  <span className="flex items-center gap-2">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" /></svg>
+                    Fluke
+                  </span>
                 </button>
 
                 {/* ERR — bottom right, hold for in-off */}
@@ -1086,11 +1086,10 @@ export default function GamePage() {
                   onPointerLeave={handleErrPressCancel}
                   onPointerCancel={handleErrPressCancel}
                   disabled={saving}
-                  className="shot-btn py-5 rounded-xl border font-heading text-xl tracking-wider flex flex-col items-center justify-center gap-0.5 transition-all disabled:opacity-50 select-none bg-pool-red/15 border-pool-red/40 text-pool-red hover:bg-pool-red/25 active:bg-pool-red/35"
+                  className="shot-btn py-5 rounded-[28px] font-heading text-xl tracking-wide font-medium flex flex-col items-center justify-center gap-0.5 transition-all disabled:opacity-50 chip-gold select-none"
                 >
-                  <span className="text-2xl leading-none">⚠</span>
-                  <span>ERR</span>
-                  <span className="text-[9px] text-pool-chalk-dim/50 font-body normal-case tracking-normal leading-none mt-0.5">hold: foul +</span>
+                  <span>Foul</span>
+                  <span className="text-[11px] font-body leading-none mt-0.5">{rules.foulAward === 'ball-in-hand' ? 'ball in hand · hold for more' : '2 shots · hold for more'}</span>
                 </button>
               </div>
 
@@ -1098,9 +1097,9 @@ export default function GamePage() {
                 <button
                   onClick={undoLastShot}
                   disabled={saving || shots.length === 0}
-                  className="flex-1 py-3 rounded-xl border border-pool-border font-heading text-base tracking-widest text-pool-chalk-dim hover:text-pool-chalk hover:border-pool-chalk/30 transition-all disabled:opacity-30 active:scale-95"
+                  className="flex-1 py-4 rounded-[22px] bg-pool-surface border border-pool-border font-heading text-base text-pool-chalk transition-all disabled:opacity-30 active:scale-95"
                 >
-                  ↩ UNDO
+                  Undo
                 </button>
                 {currentUsername === 'godine' && shots.length > 0 && (
                   <button
@@ -1112,9 +1111,10 @@ export default function GamePage() {
                 )}
                 <button
                   onClick={() => setEndGame({ open: true, winnerId: p1.id, blackBall: false })}
-                  className="flex-1 py-3 rounded-xl bg-pool-gold text-pool-bg font-heading text-base tracking-widest hover:bg-pool-gold-light transition-all active:scale-95 glow-gold"
+                  className="flex-[2] py-4 rounded-[22px] font-heading text-base font-medium transition-all active:scale-95"
+                  style={{ background: 'var(--ink)', color: 'var(--ink-text)' }}
                 >
-                  END GAME ▶
+                  End game · pick winner
                 </button>
               </div>
             </>
@@ -1179,7 +1179,7 @@ export default function GamePage() {
                 : '✕ Miss'
               const color = shot.is_error
                 ? cueBallIn ? '#a78bfa' : oppBalls > 0 ? '#f97316' : '#ef4444'
-                : shot.is_lucky ? '#c9a227' : shotBalls > 0 ? '#22c55e' : '#7a786f'
+                : shot.is_lucky ? '#e6a817' : shotBalls > 0 ? '#22c55e' : '#8a8f96'
               return (
                 <div key={shot.id} className={`flex items-center gap-3 px-4 py-2.5 ${i === 0 ? 'bg-pool-border/20' : ''}`}>
                   <span className="font-body text-xs text-pool-chalk-dim/50 w-5 shrink-0 tabular-nums">#{shot.shot_number}</span>
@@ -1436,9 +1436,9 @@ export default function GamePage() {
                 </p>
                 {(h2hStats.p1Wins + h2hStats.p2Wins) > 0 && (
                   <p className="font-body text-xs text-pool-chalk-dim mt-2 pt-2 border-t border-pool-border/50">
-                    This matchup: <span style={{ color: p1Style?.color }}>{p1.display_name}</span> {h2hStats.p1Wins}
+                    This matchup: <span style={{ color: p1Style?.text }}>{p1.display_name}</span> {h2hStats.p1Wins}
                     {' – '}
-                    {h2hStats.p2Wins} <span style={{ color: p2Style?.color }}>{p2.display_name}</span>
+                    {h2hStats.p2Wins} <span style={{ color: p2Style?.text }}>{p2.display_name}</span>
                   </p>
                 )}
               </div>
@@ -1549,11 +1549,11 @@ export default function GamePage() {
                         : shotBalls > 1 ? `×${shotBalls} Pots`
                         : shotBalls === 1 ? 'Potted'
                         : 'Miss'
-                      const labelColor = s.is_error ? '#ef4444' : s.is_lucky ? '#c9a227' : shotBalls > 0 ? '#22c55e' : '#7a786f'
+                      const labelColor = s.is_error ? '#ef4444' : s.is_lucky ? '#e6a817' : shotBalls > 0 ? '#22c55e' : '#8a8f96'
                       return (
                         <div key={s.id} className="flex items-center gap-3 px-3 py-2">
                           <span className="font-body text-xs text-pool-chalk-dim w-6 text-right shrink-0">#{s.shot_number}</span>
-                          <span className="font-body text-sm shrink-0" style={{ color: shooterStyle?.color }}>{shooter.display_name}</span>
+                          <span className="font-body text-sm shrink-0" style={{ color: shooterStyle?.text }}>{shooter.display_name}</span>
                           <span className="font-body text-xs flex-1" style={{ color: labelColor }}>{label}</span>
                           <button onClick={() => adminDeleteShot(s.id)}
                             className="text-pool-red hover:text-red-400 text-lg leading-none px-1 transition-colors">

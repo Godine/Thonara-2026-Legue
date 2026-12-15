@@ -8,7 +8,7 @@ import { useTipsProgress } from '@/components/tips/TipsProgressContext'
 import QuizRunner from '@/components/tips/QuizRunner'
 import QuizLeaderboard from '@/components/tips/QuizLeaderboard'
 
-const GOLD = '#c9a227'
+const GOLD = '#e6a817'
 const QUIZ_KEY = 'final'
 
 export default function FinalExamPage() {
@@ -67,7 +67,7 @@ export default function FinalExamPage() {
           <Link
             href="/tips"
             className="inline-block font-heading text-sm tracking-widest uppercase rounded-xl px-5 py-2.5"
-            style={{ background: GOLD, color: '#06150a' }}
+            style={{ background: GOLD, color: '#111418' }}
           >
             Read Articles
           </Link>

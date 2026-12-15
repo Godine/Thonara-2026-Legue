@@ -17,7 +17,7 @@ const config: Config = {
       colors: {
         pool: {
           bg: withOpacity('--pool-bg'),
-          surface: withOpacity('--pool-surface'),
+          surface: 'rgb(var(--pool-surface) / calc(<alpha-value> * var(--pool-surface-a)))',
           felt: withOpacity('--pool-felt'),
           'felt-light': withOpacity('--pool-felt-light'),
           border: withOpacity('--pool-border'),
@@ -32,8 +32,12 @@ const config: Config = {
         },
       },
       fontFamily: {
-        heading: ['var(--font-bebas)', 'Impact', 'sans-serif'],
-        body: ['var(--font-dm-sans)', 'system-ui', 'sans-serif'],
+        heading: ['var(--font-outfit)', 'system-ui', 'sans-serif'],
+        body: ['var(--font-outfit)', 'system-ui', 'sans-serif'],
+      },
+      borderRadius: {
+        '2xl': '1.5rem',
+        '3xl': '2rem',
       },
       backgroundImage: {
         'felt-texture': `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Crect width='6' height='6' fill='%231a4731'/%3E%3Crect x='0' y='0' width='1' height='1' fill='%23ffffff' opacity='0.025'/%3E%3Crect x='3' y='3' width='1' height='1' fill='%23ffffff' opacity='0.025'/%3E%3C/svg%3E")`,
@@ -51,8 +55,8 @@ const config: Config = {
           '100%': { backgroundPosition: '200% center' },
         },
         pulseGold: {
-          '0%, 100%': { boxShadow: '0 0 0 0 rgba(201,162,39,0)' },
-          '50%':       { boxShadow: '0 0 16px 4px rgba(201,162,39,0.25)' },
+          '0%, 100%': { boxShadow: '0 0 0 0 rgba(230,168,23,0)' },
+          '50%':       { boxShadow: '0 0 16px 4px rgba(230,168,23,0.25)' },
         },
         fadeIn: {
           from: { opacity: '0' },
