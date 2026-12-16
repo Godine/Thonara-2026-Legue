@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#0d0f11',
+  themeColor: '#e4ebf2',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 1,
@@ -34,12 +34,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={outfit.variable} suppressHydrationWarning>
+    <html lang="en" className={`light ${outfit.variable}`} suppressHydrationWarning>
       <head>
         {/* Apply stored theme before first paint to avoid a flash of the wrong theme */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem('thonara_theme');if(t==='light'||(!t&&matchMedia('(prefers-color-scheme: light)').matches)){document.documentElement.classList.add('light');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#e4ebf2')}}catch(e){}`,
+            __html: `try{if(localStorage.getItem('thonara_theme')==='dark'){document.documentElement.classList.remove('light');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#0d0f11')}}catch(e){}`,
           }}
         />
       </head>

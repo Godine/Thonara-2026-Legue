@@ -134,7 +134,7 @@ Static rules page.
 ---
 
 ## Theme — "Frosted gold" (`app/globals.css`)
-Light and dark themes via CSS variables; `.light` on `<html>` switches. Default follows the phone's setting until the user picks one in the menu (`thonara_theme` in localStorage).
+Light and dark themes via CSS variables; `.light` on `<html>` switches. Light is the default (`<html class="light">` from the server); a saved `thonara_theme = 'dark'` from the menu switches to dark before first paint.
 - `pool-surface` is translucent (`--pool-surface-a`) and every `bg-pool-surface` element gets a backdrop blur, so cards read as frosted glass; cards with `border-pool-border` get a glass edge and soft shadow.
 - `pool-gold` is the text-safe gold (deep amber in light, bright in dark); `pool-gold-light` and `.chip-gold` are the bright #F4C14D fill.
 - `var(--ink)` / `var(--ink-text)`: primary buttons (black in light, off-white in dark). `var(--solid)`: opaque button fill (Miss/Fluke).
