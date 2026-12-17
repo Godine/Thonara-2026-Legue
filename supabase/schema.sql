@@ -68,6 +68,7 @@ CREATE TABLE IF NOT EXISTS public.games (
   winner_id         UUID        REFERENCES public.players(id),
   is_complete       BOOLEAN     NOT NULL DEFAULT FALSE,
   loser_potted_black BOOLEAN    NOT NULL DEFAULT FALSE,
+  started_at        TIMESTAMPTZ,  -- set by triggers when the game really starts (see migrations)
   created_at        TIMESTAMPTZ DEFAULT NOW(),
 
   UNIQUE (session_id, game_number),

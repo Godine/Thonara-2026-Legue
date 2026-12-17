@@ -5,7 +5,7 @@ import { format, parseISO } from 'date-fns'
 import { PLAYER_STYLES, PLAYERS, type PlayerUsername } from '@/lib/game-config'
 import PlayerBall from '@/components/PlayerBall'
 import PlayerAvatar from '@/components/PlayerAvatar'
-import { pct, formatTime, longestStreak, buildFirstShotMap, sortGamesByPlayOrder } from '@/lib/stats'
+import { pct, formatTime, longestStreak, buildFirstShotMap, sortGamesByPlayOrder, playPositionInSession } from '@/lib/stats'
 import {
   BarChart, Bar, LineChart, Line,
   XAxis, YAxis, Tooltip, ResponsiveContainer,
@@ -14,6 +14,7 @@ import {
 interface RawGame {
   id: string
   game_number: number
+  started_at?: string | null
   session_id: string
   player1_id: string
   player2_id: string
@@ -367,16 +368,22 @@ export default function StatsClient({ games: _games, shots }: { games: RawGame[]
       return entry
     })
 
-  const byGameNum: Record<number, Record<string, number>> = {}
-  for (let n = 1; n <= 6; n++) byGameNum[n] = { adib: 0, ahmed: 0, godine: 0 }
+  // Wins by the order games were actually played each night (sets are shuffled,
+  // so game_number is only the schedule slot).
+  const playPos = playPositionInSession(games, firstShotAt)
+  const maxPos = Math.max(0, ...Array.from(playPos.values()))
+  const byPos: Record<number, Record<string, number>> = {}
+  for (let n = 1; n <= maxPos; n++) byPos[n] = { adib: 0, ahmed: 0, godine: 0 }
   for (const g of games) {
-    if (!g.winner_id) continue
+    const pos = playPos.get(g.id)
+    if (!pos || !g.winner_id) continue
     const wu = idToUsername[g.winner_id]
-    if (wu && byGameNum[g.game_number]) byGameNum[g.game_number][wu]++
+    if (wu) byPos[pos][wu]++
   }
-  const gameNumData = [1,2,3,4,5,6].map(n => ({
-    game: `G${n}`,
-    adib: byGameNum[n].adib, ahmed: byGameNum[n].ahmed, godine: byGameNum[n].godine,
+  const ordinal = (n: number) => `${n}${n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th'}`
+  const gameNumData = Array.from({ length: maxPos }, (_, i) => ({
+    game: ordinal(i + 1),
+    adib: byPos[i + 1].adib, ahmed: byPos[i + 1].ahmed, godine: byPos[i + 1].godine,
   }))
 
   const totalShots = shots.length
@@ -730,7 +737,7 @@ export default function StatsClient({ games: _games, shots }: { games: RawGame[]
 
       {/* ── WINS BY GAME SLOT ───────────────────────────────────────── */}
       <section className="px-4 py-2">
-        <SectionHeader title="WINS BY GAME SLOT" sub="who owns each position" />
+        <SectionHeader title="WINS BY ORDER PLAYED" sub="1st game of the night, 2nd…" />
         <div className="bg-pool-surface rounded-2xl border border-pool-border p-4 mt-3">
           <ResponsiveContainer width="100%" height={140}>
             <BarChart data={gameNumData} margin={{ top: 0, right: 4, bottom: 0, left: -20 }}>

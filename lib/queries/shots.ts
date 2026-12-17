@@ -14,23 +14,38 @@ export async function fetchShotsForGame(db: SupabaseClient, gameId: string): Pro
 
 const SHOT_COLUMNS = 'id, game_id, player_id, potted, balls_potted, opponent_balls_potted, ball_color, is_lucky, is_error, shot_number, created_at'
 
+// Supabase returns at most 1000 rows per request whatever .limit() asks for,
+// so every multi-game shot query pages through with .range() until a short page.
+const PAGE = 1000
+
+async function fetchAllPages<T>(page: (from: number, to: number) => PromiseLike<{ data: T[] | null }>): Promise<T[]> {
+  const out: T[] = []
+  for (let from = 0; ; from += PAGE) {
+    const { data } = await page(from, from + PAGE - 1)
+    const rows = data ?? []
+    out.push(...rows)
+    if (rows.length < PAGE) return out
+  }
+}
+
 // Pass a season to limit results to shots from that season's sessions.
 export async function fetchAllShots(db: SupabaseClient, season?: number): Promise<Shot[]> {
   if (season == null) {
-    const { data } = await db
+    return fetchAllPages<Shot>((from, to) => db
       .from('shots')
       .select(SHOT_COLUMNS)
       .order('created_at', { ascending: true })
-      .limit(10000)
-    return (data as Shot[]) ?? []
+      .order('id', { ascending: true })
+      .range(from, to) as any)
   }
-  const { data } = await db
+  const rows = await fetchAllPages<any>((from, to) => db
     .from('shots')
     .select(`${SHOT_COLUMNS}, game:games!inner (session:sessions!inner (season))`)
     .eq('game.session.season', season)
     .order('created_at', { ascending: true })
-    .limit(10000)
-  return ((data ?? []) as any[]).map(({ game: _game, ...shot }) => shot as Shot)
+    .order('id', { ascending: true })
+    .range(from, to) as any)
+  return rows.map(({ game: _game, ...shot }) => shot as Shot)
 }
 
 export async function fetchHistoricalShots(
@@ -38,12 +53,13 @@ export async function fetchHistoricalShots(
   playerIds: string[],
   excludeGameId: string,
 ): Promise<{ player_id: string; potted: boolean; balls_potted: number }[]> {
-  const { data } = await db
+  return fetchAllPages<{ player_id: string; potted: boolean; balls_potted: number }>((from, to) => db
     .from('shots')
     .select('player_id, potted, balls_potted')
     .in('player_id', playerIds)
     .neq('game_id', excludeGameId)
-  return (data as { player_id: string; potted: boolean; balls_potted: number }[]) ?? []
+    .order('id', { ascending: true })
+    .range(from, to) as any)
 }
 
 export async function insertShot(db: SupabaseClient, shot: ShotInsert) {

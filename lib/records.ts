@@ -1,8 +1,10 @@
 import { PLAYERS, PLAYER_STYLES, type PlayerUsername } from '@/lib/game-config'
+import { buildFirstShotMap, sortGamesByPlayOrder } from '@/lib/stats'
 
 type RawGame = {
   id: string
   game_number: number
+  started_at?: string | null
   session_id: string
   player1_id: string
   player2_id: string
@@ -91,10 +93,7 @@ function pickRecordMin(
 export function computeRecords(games: RawGame[], shots: RawShot[]): RecordSection[] {
   if (games.length === 0) return []
 
-  const sorted = [...games].sort((a, b) => {
-    const da = a.session?.date ?? '', db = b.session?.date ?? ''
-    return da !== db ? da.localeCompare(db) : a.game_number - b.game_number
-  })
+  const sorted = sortGamesByPlayOrder(games, buildFirstShotMap(shots))
 
   const idToUser = new Map<string, PlayerUsername>()
   const userToId = new Map<PlayerUsername, string>()

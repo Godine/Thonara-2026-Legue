@@ -1,4 +1,5 @@
 import { PLAYERS, type PlayerUsername } from '@/lib/game-config'
+import { buildFirstShotMap, sortGamesByPlayOrder } from '@/lib/stats'
 
 export type Rarity = 'common' | 'rare' | 'epic' | 'legendary'
 
@@ -56,6 +57,7 @@ export const ACHIEVEMENTS: Achievement[] = [
 type RawGame = {
   id: string
   game_number: number
+  started_at?: string | null
   session_id: string
   player1_id: string
   player2_id: string
@@ -91,11 +93,7 @@ export function computePlayerAchievements(
   shots: RawShot[],
 ): string[] {
   // Sort chronologically — required for streak computation
-  const sorted = [...games].sort((a, b) => {
-    const da = a.session?.date ?? ''
-    const db = b.session?.date ?? ''
-    return da !== db ? da.localeCompare(db) : a.game_number - b.game_number
-  })
+  const sorted = sortGamesByPlayOrder(games, buildFirstShotMap(shots))
 
   // Build player ID lookup
   const usernameToId: Partial<Record<PlayerUsername, string>> = {}
@@ -267,10 +265,7 @@ export function computePlayerAchievements(
 
   // first_20 — first player in the league to reach 20 wins
   {
-    const allSorted = [...games].sort((a, b) => {
-      const da = a.session?.date ?? ''; const db = b.session?.date ?? ''
-      return da !== db ? da.localeCompare(db) : a.game_number - b.game_number
-    })
+    const allSorted = sortGamesByPlayOrder(games, buildFirstShotMap(shots))
     const winCounts: Record<string, number> = {}
     let firstTo20: string | null = null
     for (const g of allSorted) {
@@ -320,10 +315,7 @@ export function computePlayerProgress(
   games: RawGame[],
   shots: RawShot[],
 ): ProgressMap {
-  const sorted = [...games].sort((a, b) => {
-    const da = a.session?.date ?? '', db = b.session?.date ?? ''
-    return da !== db ? da.localeCompare(db) : a.game_number - b.game_number
-  })
+  const sorted = sortGamesByPlayOrder(games, buildFirstShotMap(shots))
 
   const usernameToId: Partial<Record<PlayerUsername, string>> = {}
   for (const g of sorted) {
@@ -514,10 +506,7 @@ export function computeAchievementUnlocks(
   games: RawGame[],
   shots: RawShot[],
 ): AchievementUnlock[] {
-  const sorted = [...games].sort((a, b) => {
-    const da = a.session?.date ?? '', db = b.session?.date ?? ''
-    return da !== db ? da.localeCompare(db) : a.game_number - b.game_number
-  })
+  const sorted = sortGamesByPlayOrder(games, buildFirstShotMap(shots))
 
   const shotsByGame = new Map<string, RawShot[]>()
   for (const s of shots) {

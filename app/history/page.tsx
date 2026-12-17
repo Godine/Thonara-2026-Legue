@@ -7,7 +7,7 @@ import PullToRefresh from '@/components/PullToRefresh'
 import PlayerAvatar from '@/components/PlayerAvatar'
 import { format } from 'date-fns'
 import { PLAYER_STYLES, PLAYERS, type PlayerUsername } from '@/lib/game-config'
-import { formatTime } from '@/lib/stats'
+import { formatTime, buildFirstShotMap, sortGamesByPlayOrder } from '@/lib/stats'
 import { CURRENT_SEASON } from '@/lib/season'
 import type { Player, Shot } from '@/types/database'
 import type { SessionFull } from '@/lib/queries/sessions'
@@ -204,7 +204,7 @@ export default async function HistoryPage() {
                       }
                     }
                     return seasonSessions.map(session => {
-                    const sortedGames = [...session.games].sort((a, b) => a.game_number - b.game_number)
+                    const sortedGames = sortGamesByPlayOrder(session.games, buildFirstShotMap(session.games.flatMap(g => g.shots)))
                     const sessionOrdinal = ordinal[session.id]
                     const completedGames = sortedGames.filter(g => g.is_complete)
                     const sessionWins: Record<string, number> = {}
@@ -271,12 +271,12 @@ export default async function HistoryPage() {
                         {/* Game result dots */}
                         {completedGames.length > 0 && (
                           <div className="px-4 py-2 flex gap-1.5 flex-wrap">
-                            {sortedGames.map(game => {
+                            {sortedGames.map((game, playIndex) => {
                               const p1Style = PLAYER_STYLES[game.player1.username as PlayerUsername]
                               const p2Style = PLAYER_STYLES[game.player2.username as PlayerUsername]
                               return (
                                 <div key={game.id} className="flex items-center gap-1 bg-pool-bg rounded-lg px-2 py-1 text-xs font-body">
-                                  <span className="text-pool-chalk-dim">G{game.game_number}</span>
+                                  <span className="text-pool-chalk-dim">#{playIndex + 1}</span>
                                   <span className="w-2 h-2 rounded-full" style={{ backgroundColor: game.winner_id === game.player1_id ? p1Style?.color : p1Style?.dimColor }} />
                                   <span className="text-pool-chalk-dim">·</span>
                                   <span className="w-2 h-2 rounded-full" style={{ backgroundColor: game.winner_id === game.player2_id ? p2Style?.color : p2Style?.dimColor }} />

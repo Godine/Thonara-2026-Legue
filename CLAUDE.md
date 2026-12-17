@@ -49,6 +49,12 @@ Player photos live in `public/photos/adib.jpg`, `ahmed.jpg`, `amine.jpg`.
 - Pages read `?season=YYYY` via `parseSeasonParam` and render `<SeasonSwitcher>`. The game page picks its rules with `rulesForSeason(game.session.season)`.
 - Migration: `supabase/migrations/20261215_add_session_season.sql`.
 
+## Play order — `games.started_at`
+- Sets are played in any order; `game_number` is only the schedule slot, never the order played.
+- `games.started_at` is set by database triggers when the breaker is chosen or the first shot lands (cleared if a game is reset to no shots). Migration: `supabase/migrations/20261217_add_game_started_at.sql`.
+- Order games with `sortGamesByPlayOrder(games, buildFirstShotMap(shots))` / `playPositionInSession` in `lib/stats.ts` (started_at, then first shot, then game_number for results-only games).
+- Shot queries over many games must page with `.range()`: Supabase caps responses at 1000 rows.
+
 ---
 
 ## Key components

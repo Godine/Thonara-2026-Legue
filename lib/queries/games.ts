@@ -30,8 +30,7 @@ export async function fetchCompletedGames(db: SupabaseClient, season?: number) {
   let query = db
     .from('games')
     .select(`
-      id, game_number, session_id, player1_id, player2_id, winner_id, loser_potted_black,
-      breaker_id, loser_balls_remaining, player1_color,
+      *,
       player1:players!games_player1_id_fkey (id, username, display_name),
       player2:players!games_player2_id_fkey (id, username, display_name),
       winner:players!games_winner_id_fkey  (id, username, display_name),

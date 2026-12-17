@@ -45,9 +45,10 @@ export function formatTime(seconds: number): string {
 /** Returns a map of game_id → earliest shot created_at.
  *  Used to sort games by actual play order within a session, since all 6 games
  *  are inserted at the same moment when the session is created. */
-export function buildFirstShotMap(shots: { game_id: string; created_at: string }[]): Record<string, string> {
+export function buildFirstShotMap(shots: { game_id: string; created_at?: string }[]): Record<string, string> {
   const map: Record<string, string> = {}
   for (const s of shots) {
+    if (!s.created_at) continue
     if (!map[s.game_id] || s.created_at < map[s.game_id]) {
       map[s.game_id] = s.created_at
     }
@@ -55,22 +56,46 @@ export function buildFirstShotMap(shots: { game_id: string; created_at: string }
   return map
 }
 
-/** Sorts games chronologically: by session date first, then by when the first
- *  shot was recorded (actual play order). Falls back to game_number only when
- *  a game has no shots (shouldn't happen in practice). */
-export function sortGamesByPlayOrder<T extends {
+type Orderable = {
   id: string
   game_number: number
-  session?: { date: string } | null
-}>(games: T[], firstShotAt: Record<string, string>): T[] {
+  started_at?: string | null
+  session?: { date?: string; season?: number } | null
+}
+
+/** When a game actually started: games.started_at (set by the database when the
+ *  break is chosen or the first shot lands), else the first shot's time.
+ *  Games are played in any order, so game_number is only the schedule slot. */
+export function gameStartTime(g: Orderable, firstShotAt: Record<string, string>): string | undefined {
+  return g.started_at ?? firstShotAt[g.id]
+}
+
+/** Sorts games chronologically: by session date, then by when each game started.
+ *  Falls back to game_number only for games with no start time (results-only). */
+export function sortGamesByPlayOrder<T extends Orderable>(games: T[], firstShotAt: Record<string, string> = {}): T[] {
   return [...games].sort((a, b) => {
     const da = a.session?.date ?? ''
     const db = b.session?.date ?? ''
     if (da !== db) return da.localeCompare(db)
-    const ta = firstShotAt[a.id]
-    const tb = firstShotAt[b.id]
-    if (ta && tb) return ta.localeCompare(tb)
+    const ta = gameStartTime(a, firstShotAt)
+    const tb = gameStartTime(b, firstShotAt)
+    if (ta && tb) return new Date(ta).getTime() - new Date(tb).getTime()
     return a.game_number - b.game_number
   })
+}
+
+/** Position of each started game within its session's night (1 = first played). */
+export function playPositionInSession<T extends Orderable & { session_id: string }>(
+  games: T[],
+  firstShotAt: Record<string, string>,
+): Map<string, number> {
+  const pos = new Map<string, number>()
+  const seen: Record<string, number> = {}
+  for (const g of sortGamesByPlayOrder(games, firstShotAt)) {
+    if (!gameStartTime(g, firstShotAt)) continue
+    seen[g.session_id] = (seen[g.session_id] ?? 0) + 1
+    pos.set(g.id, seen[g.session_id])
+  }
+  return pos
 }
 
